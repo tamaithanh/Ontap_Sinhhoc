@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Trắc Nghiệm Sinh Học 10 - 100 Câu Đề Cương</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        bio: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f4f9f6;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-bio-200 selection:text-bio-900">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-emerald-100 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-bio-500 to-teal-600 flex items-center justify-center text-white shadow-md shadow-bio-500/20 group-hover:scale-105 transition-transform shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-800 text-base sm:text-lg leading-tight">Sinh Học 10 <span class="text-bio-600">Master</span></h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">Đề cương 100 câu • Lớp 10A2</p>
+                </div>
+            </button>
+
+            <div id="header-actions" class="flex items-center gap-2 sm:gap-3">
+                <button onclick="scrollToHistorySection()" class="text-xs sm:text-sm font-semibold text-bio-700 hover:text-bio-800 bg-bio-50 hover:bg-bio-100 border border-bio-200 px-3 sm:px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                    <span>Bảng hoàn thành (<span id="header-history-count">0</span>)</span>
+                </button>
+                <button onclick="openAllQuestionsModal()" class="text-xs sm:text-sm font-medium text-slate-600 hover:text-bio-700 bg-slate-100 hover:bg-bio-50 px-3 sm:px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    <span class="hidden xs:inline sm:inline">Kho 100 câu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main id="app-container" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <!-- Nội dung ứng dụng được render tại đây -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200/80 py-4 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500">
+            Hệ thống ôn tập trắc nghiệm Sinh học 10 • Dữ liệu chuẩn hóa 100 câu (80 Trắc nghiệm ABCD & 20 Trả lời ngắn)
+        </div>
+    </footer>
+
+    <!-- Modal: Custom Alert / Confirm -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 fade-in">
+            <div id="modal-icon" class="w-12 h-12 rounded-full bg-bio-100 text-bio-600 flex items-center justify-center mb-4 mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h3 id="modal-title" class="text-lg font-bold text-center text-slate-800 mb-2">Thông báo</h3>
+            <p id="modal-message" class="text-sm text-center text-slate-600 mb-6 leading-relaxed"></p>
+            <div id="modal-buttons" class="flex gap-3 justify-center"></div>
+        </div>
+    </div>
+
+    <!-- Modal: Nhập Họ Tên Trước Khi Vào Làm Bài -->
+    <div id="name-entry-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-emerald-100 fade-in">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-bio-500 to-teal-600 text-white flex items-center justify-center mb-4 mx-auto shadow-lg shadow-bio-500/25">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+            </div>
+            <div class="text-center mb-5">
+                <span id="name-modal-badge" class="inline-block px-3 py-1 rounded-full bg-bio-50 text-bio-700 border border-bio-200 text-xs font-bold mb-2">
+                    Bộ 1
+                </span>
+                <h3 class="text-xl font-extrabold text-slate-800">Nhập họ và tên thí sinh</h3>
+                <p id="name-modal-subtitle" class="text-xs sm:text-sm text-slate-500 mt-1">
+                    Vui lòng nhập họ tên để ghi nhận kết quả vào danh sách hoàn thành bài.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="student-name-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                        Họ và tên học sinh <span class="text-rose-500">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="student-name-input"
+                        maxlength="60"
+                        onkeydown="if(event.key==='Enter') confirmStartWithName()"
+                        oninput="clearNameError()"
+                        placeholder="Ví dụ: Nguyễn Văn An - 10A2"
+                        class="w-full px-4 py-3 text-sm sm:text-base font-semibold text-slate-800 bg-slate-50 border-2 border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-bio-600 focus:ring-4 focus:ring-bio-500/15 transition-all"
+                    >
+                    <p id="student-name-error" class="hidden text-xs font-semibold text-rose-600 mt-1.5">
+                        ⚠️ Vui lòng nhập họ và tên trước khi bắt đầu làm bài!
+                    </p>
+                </div>
+
+                <!-- Gợi ý tên đã nhập gần nhất -->
+                <div id="recent-name-suggestion" class="hidden bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-500">Tên gần nhất:</span>
+                    <button type="button" onclick="useRecentStudentName()" id="recent-name-btn" class="px-3 py-1 rounded-lg bg-bio-100 hover:bg-bio-200 text-bio-800 text-xs font-bold transition-colors truncate max-w-[210px]">
+                        Chọn nhanh
+                    </button>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeNameEntryModal()" class="px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors flex-1">
+                        Quay lại
+                    </button>
+                    <button type="button" onclick="confirmStartWithName()" class="px-5 py-3 rounded-xl text-sm font-bold text-white bg-bio-600 hover:bg-bio-700 shadow-md shadow-bio-600/20 transition-all flex-1 flex items-center justify-center gap-1.5">
+                        <span>Vào làm bài</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Kho 100 Câu Hỏi (Tra cứu nhanh) -->
+    <div id="bank-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-6">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-100 fade-in">
+            <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800">Kho Đề Cương 100 Câu Sinh Học 10</h3>
+                    <p class="text-xs text-slate-500">Tra cứu nhanh câu hỏi, đáp án và lời giải thích chi tiết</p>
+                </div>
+                <button onclick="closeAllQuestionsModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-4 bg-slate-50 border-b border-slate-100 flex flex-col sm:flex-row gap-3">
+                <input type="text" id="bank-search" oninput="renderBankList()" placeholder="Tìm kiếm nội dung câu hỏi, từ khóa..." class="flex-1 px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-bio-500 focus:ring-2 focus:ring-bio-500/20">
+                <select id="bank-topic" onchange="renderBankList()" class="px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-bio-500">
+                    <option value="ALL">Tất cả các bài (100 câu)</option>
+                    <option value="Bài 1">Bài 1: Giới thiệu môn Sinh học</option>
+                    <option value="Bài 2">Bài 2: Phương pháp nghiên cứu</option>
+                    <option value="Bài 3">Bài 3: Các cấp độ tổ chức sống</option>
+                    <option value="Bài 4">Bài 4: Nguyên tố hóa học & Nước</option>
+                    <option value="Bài 5">Bài 5: Các phân tử sinh học</option>
+                    <option value="Bài 7">Bài 7: Tế bào nhân sơ</option>
+                    <option value="Bài 8">Bài 8: Tế bào nhân thực</option>
+                    <option value="Bài 10">Bài 10: Trao đổi chất qua màng</option>
+                    <option value="Bài 12">Bài 12: Truyền tin tế bào</option>
+                    <option value="SHORT">Chỉ phần II: Trả lời ngắn (20 câu)</option>
+                </select>
+            </div>
+            <div id="bank-list" class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1"></div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. SƠ ĐỒ SVG CẤU TẠO TẾ BÀO VI KHUẨN (CHO CÂU 8 PHẦN II)
+        // =========================================================================
+        const BACTERIA_SVG = `
+            <div class="my-4 p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col items-center">
+                <svg viewBox="0 0 560 250" class="w-full max-w-lg h-auto select-none">
+                    <defs>
+                        <linearGradient id="cytoGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#bae6fd"/>
+                            <stop offset="100%" stop-color="#e0f2fe"/>
+                        </linearGradient>
+                        <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#fb923c"/>
+                            <stop offset="100%" stop-color="#f97316"/>
+                        </linearGradient>
+                    </defs>
+                    
+                    <!-- Lông (Pili - 6) -->
+                    <g stroke="#ea580c" stroke-width="1.5" fill="none" stroke-linecap="round">
+                        <path d="M210,68 Q205,52 215,45" />
+                        <path d="M245,63 Q242,46 252,40" />
+                        <path d="M285,62 Q285,44 295,39" />
+                        <path d="M325,62 Q328,44 338,40" />
+                        <path d="M365,64 Q370,48 380,43" />
+                        <path d="M400,72 Q410,58 420,54" />
+                        <path d="M425,95 Q442,88 450,94" />
+                        <path d="M432,125 Q450,125 456,132" />
+                        <path d="M425,155 Q442,162 448,170" />
+                        <path d="M395,180 Q405,195 415,198" />
+                        <path d="M355,187 Q360,204 370,208" />
+                        <path d="M310,188 Q312,206 320,211" />
+                        <path d="M265,188 Q263,206 272,211" />
+                        <path d="M225,184 Q220,200 228,206" />
+                    </g>
+
+                    <!-- Roi (Flagella - 5) -->
+                    <g fill="none" stroke="#f97316" stroke-width="5.5" stroke-linecap="round">
+                        <path d="M175,112 C130,95 115,45 55,58" />
+                        <path d="M172,125 C120,125 100,155 38,142" />
+                        <path d="M176,138 C135,155 120,198 65,192" />
+                    </g>
+                    <g fill="none" stroke="#fdba74" stroke-width="2" stroke-linecap="round">
+                        <path d="M175,112 C130,95 115,45 55,58" />
+                        <path d="M172,125 C120,125 100,155 38,142" />
+                        <path d="M176,138 C135,155 120,198 65,192" />
+                    </g>
+
+                    <!-- Thành tế bào (Cell wall - 4) -->
+                    <rect x="172" y="62" width="262" height="126" rx="63" fill="url(#wallGrad)" stroke="#c2410c" stroke-width="2"/>
+                    
+                    <!-- Màng sinh chất (Plasma membrane - 1) -->
+                    <rect x="181" y="71" width="244" height="108" rx="54" fill="url(#cytoGrad)" stroke="#ea580c" stroke-width="2.5"/>
+
+                    <!-- Vùng nhân (Nucleoid DNA - 3) -->
+                    <path d="M235,122 C245,98 275,145 285,112 C295,88 320,148 335,115 C348,92 372,135 362,138 C345,145 322,95 305,135 C292,155 268,95 252,135 C242,152 225,132 235,122 Z" 
+                          fill="none" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M242,130 C260,105 280,150 298,118 C312,95 338,145 355,122 C365,108 350,95 330,128 C310,152 285,102 265,138" 
+                          fill="none" stroke="#be123c" stroke-width="1.8" stroke-dasharray="4 2"/>
+
+                    <!-- Ribosome (2) -->
+                    <g fill="#0284c7">
+                        <circle cx="212" cy="105" r="3.5"/>
+                        <circle cx="222" cy="145" r="3.5"/>
+                        <circle cx="255" cy="92" r="3.5"/>
+                        <circle cx="280" cy="160" r="3.5"/>
+                        <circle cx="315" cy="88" r="3.5"/>
+                        <circle cx="348" cy="158" r="3.5"/>
+                        <circle cx="382" cy="100" r="3.5"/>
+                        <circle cx="392" cy="142" r="3.5"/>
+                        <circle cx="370" cy="125" r="3.5"/>
+                        <circle cx="204" cy="126" r="3.5"/>
+                    </g>
+
+                    <!-- Đường gióng và Nhãn số (1 - 6) -->
+                    <line x1="95" y1="62" x2="95" y2="34" stroke="#334155" stroke-width="1.5"/>
+                    <rect x="75" y="10" width="40" height="24" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="95" y="27" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">5</text>
+
+                    <line x1="418" y1="55" x2="475" y2="32" stroke="#334155" stroke-width="1.5"/>
+                    <rect x="475" y="18" width="42" height="24" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="496" y="35" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">6</text>
+
+                    <line x1="432" y1="108" x2="475" y2="108" stroke="#334155" stroke-width="1.5"/>
+                    <rect x="475" y="96" width="42" height="24" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="496" y="113" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">4</text>
+
+                    <line x1="421" y1="148" x2="475" y2="158" stroke="#334155" stroke-width="1.5"/>
+                    <rect x="475" y="146" width="42" height="24" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="496" y="163" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">1</text>
+
+                    <line x1="265" y1="132" x2="245" y2="212" stroke="#334155" stroke-width="1.5"/>
+                    <rect x="224" y="212" width="42" height="24" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="245" y="229" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">3</text>
+
+                    <line x1="348" y1="160" x2="365" y2="212" stroke="#334155" stroke-width="1.5"/>
+                    <rect x="344" y="212" width="42" height="24" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="365" y="229" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">2</text>
+                </svg>
+                <span class="text-xs text-slate-500 mt-1 italic">Hình cấu tạo tế bào vi khuẩn (nhân sơ)</span>
+            </div>
+        `;
+
+        // =========================================================================
+        // 2. CƠ SỞ DỮ LIỆU ĐẦY ĐỦ 100 CÂU HỎI SINH HỌC 10
+        // =========================================================================
+        const QUESTIONS = [
+            // ================= PHẦN I: 80 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN =================
+            // BÀI 1 (1-7)
+            { id: "I-1", num: 1, part: "I", type: "mcq", topic: "Bài 1", question: "Đối tượng nghiên cứu của sinh học là các", options: ["tập thể sống và môi trường sống.", "cơ thể sống và cấp độ tổ chức sống.", "loài sinh vật sống.", "động vật và thực vật sống."], answer: 1, explanation: "Đối tượng nghiên cứu của sinh học là thế giới sinh vật gồm các cơ thể sống và các cấp độ tổ chức của thế giới sống." },
+            { id: "I-2", num: 2, part: "I", type: "mcq", topic: "Bài 1", question: "Nghiên cứu về hình thái và cấu tạo bên trong cơ thể sinh vật thuộc lĩnh vực nghiên cứu nào của ngành Sinh học?", options: ["Động vật học.", "Giải phẫu học.", "Sinh học tế bào.", "Sinh học phân tử."], answer: 1, explanation: "Giải phẫu học nghiên cứu về hình thái và cấu tạo bên trong của cơ thể sinh vật." },
+            { id: "I-3", num: 3, part: "I", type: "mcq", topic: "Bài 1", question: "Lĩnh vực nào của ngành Sinh học nghiên cứu về tính di truyền và biến dị ở các loài sinh vật?", options: ["Di truyền học.", "Sinh học phân tử.", "Sinh học tế bào.", "Sinh lí học."], answer: 0, explanation: "Di truyền học là ngành khoa học nghiên cứu về tính di truyền và biến dị ở sinh vật." },
+            { id: "I-4", num: 4, part: "I", type: "mcq", topic: "Bài 1", question: "Lĩnh vực nghiên cứu cơ sở phân tử của cơ chế di truyền như nhân đôi DNA, phiên mã, dịch mã là", options: ["Sinh lí học.", "Sinh học phân tử.", "Sinh học tế bào.", "Giải phẫu học."], answer: 1, explanation: "Sinh học phân tử nghiên cứu các hoạt động sống ở cấp độ phân tử (DNA, RNA, protein...)." },
+            { id: "I-5", num: 5, part: "I", type: "mcq", topic: "Bài 1", question: "Ngành công nghệ nào sử dụng tế bào sống và các quá trình sinh học để tạo ra các sản phẩm sinh học cần thiết cho con người?", options: ["Công nghệ sinh học.", "Công nghệ thực phẩm.", "Công nghệ thông tin.", "Công nghệ kĩ thuật."], answer: 0, explanation: "Công nghệ sinh học ứng dụng tế bào sống và các quá trình sinh học để sản xuất sản phẩm phục vụ đời sống." },
+            { id: "I-6", num: 6, part: "I", type: "mcq", topic: "Bài 1", question: "Phát triển bền vững là", options: ["sự phát triển nhằm thoả mãn nhu cầu lợi ích của thế hệ hiện tại và các thế hệ tương lai.", "sự phát triển chỉ nhằm thoả mãn nhu cầu của các thế hệ tương lai nhưng không làm ảnh hưởng đến khả năng thoả mãn nhu cầu của thế hệ hiện tại.", "sự phát triển nhằm thoả mãn nhu cầu của thế hệ hiện tại nhưng không làm ảnh hưởng đến khả năng thoả mãn nhu cầu của các thế hệ tương lai.", "sự phát triển nhằm thoả mãn nhu cầu của các thế hệ tương lai."], answer: 2, explanation: "Phát triển bền vững là sự phát triển đáp ứng nhu cầu của thế hệ hiện tại mà không làm tổn hại đến khả năng đáp ứng nhu cầu của các thế hệ tương lai." },
+            { id: "I-7", num: 7, part: "I", type: "mcq", topic: "Bài 1", question: "Phương pháp quan sát là", options: ["phương pháp sử dụng cảm giác để thu thập thông tin.", "phương pháp sử dụng tri giác để thu thập thông tin về đối tượng quan sát.", "phương pháp sử dụng tri giác để xử lí thông tin về đối tượng quan sát.", "phương pháp sử dụng cảm giác để xử lí thông tin."], answer: 1, explanation: "Phương pháp quan sát là phương pháp sử dụng tri giác (thị giác, thính giác...) và các phương tiện hỗ trợ để thu thập thông tin về đối tượng." },
+
+            // BÀI 2 (8-15)
+            { id: "I-8", num: 8, part: "I", type: "mcq", topic: "Bài 2", question: "Bất cứ công trình nghiên cứu sinh học nào cũng được bắt đầu từ các quan sát và được thực hiện qua các bước theo trình tự nào sau đây?", options: ["Ghi chép số liệu -> Lựa chọn công cụ quan sát -> Lựa chọn đối tượng và phạm vi quan sát.", "Lựa chọn đối tượng và phạm vi quan sát -> Lựa chọn công cụ quan sát -> Ghi chép số liệu.", "Lựa chọn công cụ quan sát -> Ghi chép số liệu -> Lựa chọn đối tượng và phạm vi quan sát.", "Lựa chọn đối tượng và phạm vi quan sát -> Ghi chép số liệu -> Lựa chọn công cụ quan sát."], answer: 1, explanation: "Trình tự quan sát khoa học: Xác định đối tượng & phạm vi -> Chọn công cụ phù hợp -> Tiến hành quan sát & ghi chép số liệu." },
+            { id: "I-9", num: 9, part: "I", type: "mcq", topic: "Bài 2", question: "Theo quy định về an toàn trong phòng thí nghiệm, khi làm việc với những hoá chất độc hại dễ bay hơi, người nghiên cứu cần phải thực hiện ở đâu?", options: ["Ở nơi kín gió để tránh hóa chất bay ra ngoài.", "Ở nơi có tủ hút khí độc hoặc ở nơi thoáng khí.", "Ở ngay cạnh các thiết bị sinh nhiệt hoặc lửa.", "Ở bất kỳ vị trí nào thuận tiện trong phòng thí nghiệm."], answer: 1, explanation: "Hóa chất độc hại dễ bay hơi phải được thao tác trong tủ hút khí độc hoặc nơi thoáng khí để tránh hít phải khí độc." },
+            { id: "I-10", num: 10, part: "I", type: "mcq", topic: "Bài 2", question: "Để tìm hiểu cấu trúc của cơ thể hay các bộ phận của tế bào, người ta thường phải tiến hành phương pháp nào dưới đây?", options: ["Phương pháp giải phẫu.", "Phương pháp nuôi cấy mô.", "Phương pháp tách chiết enzyme.", "Phương pháp phân tích gene."], answer: 0, explanation: "Phương pháp giải phẫu giúp mổ xẻ, tách rời để quan sát cấu trúc bên trong cơ thể hoặc bào quan." },
+            { id: "I-11", num: 11, part: "I", type: "mcq", topic: "Bài 2", question: "Độ phóng đại tối đa của kính hiển vi quang học là bao nhiêu lần?", options: ["200 lần.", "1 500 lần.", "50 triệu lần.", "1 triệu lần."], answer: 1, explanation: "Kính hiển vi quang học sử dụng ánh sáng khả kiến, có độ phóng đại tối đa khoảng 1 500 lần." },
+            { id: "I-12", num: 12, part: "I", type: "mcq", topic: "Bài 2", question: "Thiết bị nào được sử dụng trong kĩ thuật phân đoạn tế bào nhằm tách các loại bào quan dựa trên khối lượng của chúng?", options: ["Kính hiển vi điện tử.", "Kính lúp.", "Máy li tâm.", "Pipet định lượng."], answer: 2, explanation: "Máy li tâm quay với tốc độ cao tạo lực li tâm giúp tách các bào quan có kích thước và khối lượng khác nhau." },
+            { id: "I-13", num: 13, part: "I", type: "mcq", topic: "Bài 2", question: "Trong kĩ năng hình thành giả thuyết của tiến trình nghiên cứu khoa học, các dự đoán thường được diễn đạt dưới dạng nào?", options: ["\"Vì... nên...\".", "\"Nếu... thì...\".", "\"Mặc dù... nhưng...\".", "\"Không những... mà còn...\"."], answer: 1, explanation: "Giả thuyết khoa học thường được phát biểu dưới dạng mệnh đề điều kiện: \"Nếu [điều kiện/nguyên nhân]... thì [kết quả dự đoán]...\"." },
+            { id: "I-14", num: 14, part: "I", type: "mcq", topic: "Bài 2", question: "Khi trình bày số liệu nghiên cứu dưới dạng đồ thị, trục hoành thường thể hiện sự thay đổi của đại lượng nào?", options: ["Biến phụ thuộc.", "Biến độc lập.", "Biến ngẫu nhiên.", "Biến cố định."], answer: 1, explanation: "Trên đồ thị khoa học, trục hoành (Ox) biểu diễn biến độc lập (yếu tố tác động), còn trục tung (Oy) biểu diễn biến phụ thuộc (kết quả đo được)." },
+            { id: "I-15", num: 15, part: "I", type: "mcq", topic: "Bài 2", question: "Việc sử dụng toán thống kê trong xử lí số liệu nghiên cứu sinh học đem lại lợi ích nào sau đây?", options: ["Giúp cố định mẫu vật sống bằng hoá chất và nhuộm màu tế bào.", "Giúp học sinh tự lập trình các phần mềm mô tả quá trình tái bản DNA.", "Giúp xác định cỡ mẫu thích hợp và khẳng định sự sai khác giữa các nhóm có ý nghĩa thống kê hay ngẫu nhiên.", "Giúp tăng độ phân giải của kính hiển vi quang học lên nhỏ hơn 1 Å."], answer: 2, explanation: "Toán thống kê giúp xử lí dữ liệu khách quan, xác định cỡ mẫu tin cậy và kiểm định ý nghĩa thống kê của sự sai khác." },
+
+            // BÀI 3 (16-23)
+            { id: "I-16", num: 16, part: "I", type: "mcq", topic: "Bài 3", question: "Các đặc trưng của sự sống của các cấp độ tổ chức sống gồm:", options: ["Chuyển hóa vật chất và năng lượng, sinh trưởng và phát triển, sinh sản, cảm ứng,…", "Chuyển hóa vật chất, sinh trưởng và phát triển, sinh sản, cảm ứng,…", "Chuyển hóa vật chất và năng lượng, phát triển, sinh sản, cảm ứng,…", "Chuyển hóa vật chất và năng lượng, sinh trưởng và phát triển, sinh sản,…"], answer: 0, explanation: "Các đặc trưng cơ bản của sự sống gồm: chuyển hóa vật chất và năng lượng, sinh trưởng và phát triển, sinh sản, cảm ứng, tự điều chỉnh..." },
+            { id: "I-17", num: 17, part: "I", type: "mcq", topic: "Bài 3", question: "Cấp độ tổ chức nhỏ nhất trong cấp độ tổ chức sống là gì?", options: ["Nguyên tử.", "Phân tử.", "Tế bào.", "Hợp tử."], answer: 2, explanation: "Tế bào là cấp độ tổ chức sống cơ bản và nhỏ nhất biểu hiện đầy đủ các đặc trưng của sự sống." },
+            { id: "I-18", num: 18, part: "I", type: "mcq", topic: "Bài 3", question: "Đơn vị tổ chức cơ sở của mọi sinh vật là", options: ["Các đại phân tử.", "Tế bào.", "Mô.", "Cơ quan."], answer: 1, explanation: "Mọi sinh vật sống đều được cấu tạo từ tế bào, tế bào là đơn vị cấu trúc và chức năng cơ bản của sự sống." },
+            { id: "I-19", num: 19, part: "I", type: "mcq", topic: "Bài 3", question: "Tập hợp các cá thể cùng loài, cùng sống trong một không gian nhất định vào một thời điểm xác định và có quan hệ sinh sản với nhau được gọi là", options: ["Quần thể.", "Nhóm quần thể.", "Quần xã.", "Hệ sinh thái."], answer: 0, explanation: "Đây là định nghĩa chuẩn xác về quần thể sinh vật." },
+            { id: "I-20", num: 20, part: "I", type: "mcq", topic: "Bài 3", question: "Quần xã sinh vật là", options: ["Tập hợp nhiều quần thể của các loài khác nhau.", "Tập hợp nhiều quần thể cùng loài.", "Tập hợp các cá thể cùng loài.", "Tập hợp cá thể của hai loài sống ở hai nơi."], answer: 0, explanation: "Quần xã sinh vật bao gồm nhiều quần thể thuộc các loài khác nhau cùng chung sống trong một sinh cảnh xác định." },
+            { id: "I-21", num: 21, part: "I", type: "mcq", topic: "Bài 3", question: "Thế nào là hệ sinh thái?", options: ["Là tập hợp các cá thể cùng loài sống trong một không gian nhất định.", "Là tập hợp nhiều quần thể sống trong một không gian nhất định.", "Là tập hợp các cá thể cùng loài sống ở những môi trường khác nhau.", "Là sinh vật và môi trường sống của chúng tạo nên một thể thống nhất."], answer: 3, explanation: "Hệ sinh thái bao gồm quần xã sinh vật và sinh cảnh (môi trường vô sinh) của nó, tương tác tạo thành một thể thống nhất." },
+            { id: "I-22", num: 22, part: "I", type: "mcq", topic: "Bài 3", question: "Các cấp tổ chức cơ bản theo thứ tự đúng là", options: ["Tế bào, cơ thể, quần xã, quần thể, hệ sinh thái.", "Tế bào, quần thể, cơ thể, quần xã, hệ sinh thái.", "Tế bào, cơ thể, quần thể, quần xã, hệ sinh thái.", "Cơ thể, quần thể, quần xã, tế bào, hệ sinh thái."], answer: 2, explanation: "Thứ tự từ nhỏ đến lớn của các cấp độ tổ chức sống cơ bản: Tế bào -> Cơ thể -> Quần thể -> Quần xã -> Hệ sinh thái." },
+            { id: "I-23", num: 23, part: "I", type: "mcq", topic: "Bài 3", question: "Đặc điểm nào sau đây không phải là đặc điểm chung của thế giới sống?", options: ["Liên tục tiến hóa.", "Tổ chức theo nguyên tắc thứ bậc.", "Là một hệ thống kín.", "Có khả năng tự điều chỉnh."], answer: 2, explanation: "Thế giới sống là các hệ thống mở (thường xuyên trao đổi vật chất và năng lượng với môi trường), không phải hệ thống kín." },
+
+            // BÀI 4 (24-31)
+            { id: "I-24", num: 24, part: "I", type: "mcq", topic: "Bài 4", question: "Bốn nguyên tố đa lượng nào sau đây chiếm khoảng 96% khối lượng vật chất sống ở hầu hết các cơ thể sinh vật?", options: ["C, H, O, N.", "C, H, O, P.", "Ca, P, K, S.", "Fe, I, Cu, Zn."], answer: 0, explanation: "4 nguyên tố Carbon (C), Hydrogen (H), Oxygen (O), Nitrogen (N) chiếm tới ~96% khối lượng cơ thể sống." },
+            { id: "I-25", num: 25, part: "I", type: "mcq", topic: "Bài 4", question: "Ở người, hiện tượng tuyến giáp phát triển bất thường dẫn đến bệnh bướu cổ xuất hiện khi cơ thể thiếu hụt nguyên tố vi lượng nào sau đây?", options: ["Iron (Sắt).", "Calcium (Canxi).", "Iodine (Iốt).", "Phosphorus (Phốt pho)."], answer: 2, explanation: "Iodine (Iốt) là thành phần cấu tạo hormone thyroxine của tuyến giáp; thiếu Iốt gây bệnh bướu cổ." },
+            { id: "I-26", num: 26, part: "I", type: "mcq", topic: "Bài 4", question: "Cơ thể người cần tới bao nhiêu loại nguyên tố hoá học khác nhau để duy trì sự sống, trong khi các loài thực vật chỉ cần 17 loại nguyên tố thiết yếu?", options: ["92 loại.", "25 loại.", "20 loại.", "12 loại."], answer: 1, explanation: "Trong tự nhiên có 92 nguyên tố nhưng cơ thể người cần khoảng 25 nguyên tố hóa học thiết yếu để duy trì sự sống." },
+            { id: "I-27", num: 27, part: "I", type: "mcq", topic: "Bài 4", question: "Nguyên tử carbon có vai trò đặc biệt quan trọng trong tế bào nhờ có bao nhiêu electron hoá trị ở vòng ngoài giúp tạo liên kết cộng hoá trị linh hoạt?", options: ["2 electron.", "3 electron.", "4 electron.", "6 electron."], answer: 2, explanation: "Carbon có 4 electron ở lớp ngoài cùng, cho phép nó tạo tối đa 4 liên kết cộng hóa trị bền vững với các nguyên tử khác." },
+            { id: "I-28", num: 28, part: "I", type: "mcq", topic: "Bài 4", question: "Từ bộ khung hydrocarbon liên kết với các nhóm chức khác nhau sẽ tạo nên các hợp chất hữu cơ chủ yếu nào sau đây của tế bào?", options: ["Nước, muối khoáng, acid và base.", "Carbohydrate, lipid, protein và nucleic acid.", "Enzyme, hormone, vitamin và chất khoáng.", "Khí oxygen, carbon dioxide và các hợp chất vô cơ."], answer: 1, explanation: "4 nhóm đại phân tử hữu cơ chính cấu tạo nên tế bào gồm: Carbohydrate, Lipid, Protein và Nucleic acid." },
+            { id: "I-29", num: 29, part: "I", type: "mcq", topic: "Bài 4", question: "Nước đóng vai trò đặc biệt quan trọng đối với sự sống và chiếm khoảng bao nhiêu phần trăm khối lượng cơ thể người?", options: ["Khoảng 50%.", "Khoảng 70%.", "Khoảng 90%.", "Khoảng 35%."], answer: 1, explanation: "Nước chiếm khoảng 70% khối lượng cơ thể người trưởng thành." },
+            { id: "I-30", num: 30, part: "I", type: "mcq", topic: "Bài 4", question: "Trong cấu trúc phân tử nước, các electron trong liên kết cộng hoá trị bị lệch về phía nguyên tử nào khiến cho phân tử nước có đặc tính phân cực?", options: ["Nguyên tử hydrogen.", "Nguyên tử oxygen.", "Cả hai nguyên tử đều hút như nhau.", "Lệch ngẫu nhiên tùy thuộc vào điều kiện nhiệt độ."], answer: 1, explanation: "Oxygen có độ âm điện lớn hơn Hydrogen nên hút cặp electron dùng chung về phía nó, làm đầu O tích điện âm nhẹ và đầu H tích điện dương nhẹ." },
+            { id: "I-31", num: 31, part: "I", type: "mcq", topic: "Bài 4", question: "Dựa vào đặc tính cấu tạo, một phân tử nước có thể hình thành tối đa bao nhiêu liên kết hydrogen với các phân tử nước xung quanh?", options: ["2 liên kết.", "3 liên kết.", "4 liên kết.", "5 liên kết."], answer: 2, explanation: "Mỗi phân tử nước có thể tạo tối đa 4 liên kết hydrogen với 4 phân tử nước lân cận (2 qua nguyên tử O và 2 qua 2 nguyên tử H)." },
+
+            // BÀI 5 (32-42)
+            { id: "I-32", num: 32, part: "I", type: "mcq", topic: "Bài 5", question: "Phân tử sinh học là gì?", options: ["Là những phân tử vô cơ được tổng hợp và tồn tại bên ngoài môi trường tự nhiên.", "Là những phân tử hữu cơ được tổng hợp và tồn tại trong các tế bào sống.", "Là những nguyên tố hóa học tự do tham gia vào quá trình phân bào.", "Là những hợp chất vô cơ cung cấp năng lượng trực tiếp cho màng tế bào."], answer: 1, explanation: "Phân tử sinh học là các phân tử hữu cơ được tổng hợp bởi tế bào sống và tham gia vào cấu trúc, hoạt động sống của tế bào." },
+            { id: "I-33", num: 33, part: "I", type: "mcq", topic: "Bài 5", question: "Đường đơn phổ biến có 6 nguyên tử carbon bao gồm ba loại chính nào sau đây?", options: ["Glucose, fructose và galactose.", "Sucrose, maltose và lactose.", "Tinh bột, glycogen và cellulose.", "Chitin, glucosamine và ribose."], answer: 0, explanation: "Glucose (đường nho), fructose (đường quả) và galactose (đường sữa) đều là đường đơn 6 carbon (hexose)." },
+            { id: "I-34", num: 34, part: "I", type: "mcq", topic: "Bài 5", question: "Ở người và các loài động vật, glycogen (đường đa phân nhánh mạnh) được tổng hợp chủ yếu ở đâu và đóng vai trò gì?", options: ["Ở cơ và gan; dùng làm nguồn năng lượng dự trữ ngắn hạn.", "Ở máu; dùng làm thành phần cấu trúc tế bào thần kinh.", "Ở da; dùng làm lớp cách nhiệt giữ ấm cơ thể.", "Ở xương; dùng làm nguồn dự trữ calcium lâu dài."], answer: 0, explanation: "Glycogen là đường đa dự trữ năng lượng ngắn hạn ở động vật và nấm, tập trung chủ yếu ở tế bào gan và cơ." },
+            { id: "I-35", num: 35, part: "I", type: "mcq", topic: "Bài 5", question: "Loại đường đa nào là thành phần chính cấu tạo nên thành tế bào của thực vật?", options: ["Tinh bột.", "Glycogen.", "Cellulose.", "Chitin."], answer: 2, explanation: "Các sợi cellulose bền chắc liên kết với nhau tạo nên bộ khung chính của thành tế bào thực vật." },
+            { id: "I-36", num: 36, part: "I", type: "mcq", topic: "Bài 5", question: "Đặc tính chung nổi bật của tất cả các loại phân tử thuộc nhóm lipid là gì?", options: ["Cấu tạo theo nguyên tắc đa phân tạo chuỗi dài polymer.", "Tan rất tốt trong nước và các dung môi phân cực.", "Có đặc tính chung là kị nước.", "Luôn chứa nhóm chức amino và carboxyl"], answer: 2, explanation: "Lipid không cấu tạo theo nguyên tắc đa phân và có đặc tính chung nổi bật là kị nước (không tan trong nước)." },
+            { id: "I-37", num: 37, part: "I", type: "mcq", topic: "Bài 5", question: "Một phân tử chất béo phức tạp phospholipid được cấu tạo gồm các thành phần nào?", options: ["Một phân tử glycerol liên kết với ba phân tử acid béo bão hòa.", "Một phân tử glycerol liên kết với hai acid béo ở một đầu, đầu còn lại liên kết với nhóm phosphate.", "Bốn vòng carbon liên kết với các chuỗi hydrocarbon dài kị nước.", "Một chuỗi polypeptide liên kết với các gốc nitrogenous base tự do."], answer: 1, explanation: "Phospholipid gồm 1 glycerol liên kết với 2 đuôi acid béo kị nước và 1 đầu nhóm phosphate ưa nước." },
+            { id: "I-38", num: 38, part: "I", type: "mcq", topic: "Bài 5", question: "Đơn phân cấu tạo nên các loại protein (chất đạm) trong tế bào là đại lượng nào?", options: ["Glucose.", "Nucleotide.", "Amino acid.", "Acid béo."], answer: 2, explanation: "Protein được cấu tạo theo nguyên tắc đa phân với đơn phân là 20 loại amino acid." },
+            { id: "I-39", num: 39, part: "I", type: "mcq", topic: "Bài 5", question: "Mỗi amino acid đều được cấu tạo từ một nguyên tử carbon trung tâm liên kết với các nhóm chức nào sau đây?", options: ["Nhóm amino (-NH2), nhóm carboxyl (-COOH), một nguyên tử H và một chuỗi bên (nhóm R).", "Nhóm phosphate (-PO4), gốc đường 5 carbon và một nitrogenous base.", "Nhóm hydroxyl (-OH), nhóm methyl (-CH3) và chuỗi acid béo no.", "Nhóm carbonyl (=C=O), nhóm sulfhydryl (-SH) và vòng steroid."], answer: 0, explanation: "Cấu tạo chung của một amino acid gồm C trung tâm liên kết với: -NH2, -COOH, -H và gốc -R đặc trưng." },
+            { id: "I-40", num: 40, part: "I", type: "mcq", topic: "Bài 5", question: "Khi điều kiện môi trường thay đổi như pH, nhiệt độ làm đứt gãy các liên kết yếu khiến cấu trúc không gian 3 chiều của protein bị thay đổi và mất chức năng sinh học, hiện tượng này gọi là:", options: ["Sự nhân đôi protein.", "Sự biến tính của protein.", "Sự dịch mã polypeptide.", "Sự phân giải glycosidic."], answer: 1, explanation: "Khi cấu trúc không gian 3 chiều của protein bị phá vỡ do nhiệt độ cao, pH cực đoan... dẫn đến mất chức năng gọi là sự biến tính." },
+            { id: "I-41", num: 41, part: "I", type: "mcq", topic: "Bài 5", question: "Phân tử Deoxyribonucleic acid (DNA) được cấu tạo từ hai chuỗi polynucleotide song song, ngược chiều nhau liên kết với nhau bằng liên kết nào theo nguyên tắc bổ sung?", options: ["Liên kết peptide.", "Liên kết glycosidic.", "Liên kết hydrogen.", "Liên kết ester."], answer: 2, explanation: "Hai mạch đơn DNA liên kết với nhau bằng các liên kết hydrogen giữa các cặp base bổ sung (A=T, G≡C)." },
+            { id: "I-42", num: 42, part: "I", type: "mcq", topic: "Bài 5", question: "Điểm khác biệt cơ bản về mặt cấu trúc và thành phần đơn phân của phân tử RNA so với DNA là gì?", options: ["RNA cấu tạo chủ yếu từ một chuỗi polynucleotide, đường ribose và chứa base Uracil (U) thay cho Thymine (T).", "RNA cấu tạo từ hai chuỗi polynucleotide xoắn kép, đường deoxyribose và chứa base Thymine (T).", "RNA không có liên kết phosphodiester giữa các nucleotide.", "RNA được cấu tạo từ các phân tử amino acid liên kết peptide với nhau."], answer: 0, explanation: "RNA thường chỉ gồm 1 mạch đơn, chứa đường ribose (C5H10O5) và dùng Uracil (U) thay vì Thymine (T)." },
+
+            // BÀI 7 (43-50)
+            { id: "I-43", num: 43, part: "I", type: "mcq", topic: "Bài 7", question: "Tế bào nhân sơ điển hình có kích thước dao động trong khoảng nào sau đây?", options: ["Từ 0,1 nm đến 1 nm.", "Từ 10 nm đến 100 nm.", "Từ 1 µm đến 5 µm.", "Từ 10 µm đến 100 µm."], answer: 2, explanation: "Tế bào nhân sơ rất nhỏ bé, kích thước chỉ khoảng 1 – 5 µm (bằng khoảng 1/10 tế bào nhân thực)." },
+            { id: "I-44", num: 44, part: "I", type: "mcq", topic: "Bài 7", question: "Kích thước nhỏ đem lại ưu thế nào sau đây cho tế bào nhân sơ?", options: ["Tỉ lệ S/V lớn giúp tốc độ trao đổi chất, chuyển hóa vật chất và sinh sản nhanh.", "Giúp tế bào dễ dàng hình thành hệ thống nội màng phức tạp để bao bọc các bào quan.", "Giúp cấu trúc nhân hoàn chỉnh hơn để bảo vệ DNA không bị đột biến.", "Tỉ lệ S/V nhỏ giúp tích lũy được nhiều chất dinh dưỡng dự trữ hơn."], answer: 0, explanation: "Kích thước nhỏ tạo ra tỉ lệ diện tích bề mặt trên thể tích (S/V) lớn, giúp trao đổi chất và phân chia cực nhanh." },
+            { id: "I-45", num: 45, part: "I", type: "mcq", topic: "Bài 7", question: "Bộ phận nào ở tế bào vi khuẩn được cấu tạo từ bó sợi protein và đảm nhiệm chức năng vận động?", options: ["Lông.", "Roi.", "Màng ngoài.", "Vùng nhân."], answer: 1, explanation: "Roi (tiên mao) được cấu tạo từ protein flagellin, giúp vi khuẩn di chuyển trong môi trường." },
+            { id: "I-46", num: 46, part: "I", type: "mcq", topic: "Bài 7", question: "Loại vi khuẩn nào sau đây dùng lông bám dính vào tế bào niêm mạc dạ dày người để gây bệnh viêm loét dạ dày?", options: ["Escherichia coli.", "Helicobacter pylori.", "Staphylococcus aureus.", "Bacillus subtilis."], answer: 1, explanation: "Vi khuẩn Helicobacter pylori (HP) dùng các lông (nhung mao) bám chặt vào lớp niêm mạc dạ dày và gây viêm loét." },
+            { id: "I-47", num: 47, part: "I", type: "mcq", topic: "Bài 7", question: "Thành tế bào của hầu hết các loại vi khuẩn có độ dày từ 10 nm đến 20 nm và được cấu tạo bởi hợp chất nào?", options: ["Cellulose.", "Peptidoglycan.", "Lipopolysaccharide.", "Chitin."], answer: 1, explanation: "Thành tế bào vi khuẩn được cấu tạo chủ yếu từ mạng lưới peptidoglycan giúp giữ ổn định hình dạng tế bào." },
+            { id: "I-48", num: 48, part: "I", type: "mcq", topic: "Bài 7", question: "Dựa vào cấu tạo của thành tế bào, vi khuẩn Gram dương (Gr+) có đặc điểm nhuộm màu nào sau đây?", options: ["Có thành mỏng và bắt màu đỏ khi nhuộm Gram.", "Có thành dày và bắt màu tím khi nhuộm Gram.", "Có thành dày và bắt màu đỏ khi nhuộm Gram.", "Có thành mỏng và bắt màu tím khi nhuộm Gram."], answer: 1, explanation: "Vi khuẩn Gram dương có lớp peptidoglycan dày nên giữ được thuốc nhuộm tím tinh thể, bắt màu tím." },
+            { id: "I-49", num: 49, part: "I", type: "mcq", topic: "Bài 7", question: "Loại thuốc kháng sinh nào tiêu diệt vi khuẩn (đặc biệt là vi khuẩn Gram dương) bằng cách ngăn không cho vi khuẩn tạo được thành tế bào?", options: ["Streptomycin.", "Penicillin.", "Tetracycline.", "Erythromycin."], answer: 1, explanation: "Penicillin ức chế enzyme tổng hợp peptidoglycan, làm vi khuẩn không tạo được thành tế bào và bị vỡ ra." },
+            { id: "I-50", num: 50, part: "I", type: "mcq", topic: "Bài 7", question: "Hai thành phần chủ yếu cấu tạo nên màng tế bào (màng sinh chất) của cả tế bào nhân sơ và tế bào nhân thực là:", options: ["Peptidoglycan và lipopolysaccharide.", "Lớp kép phospholipid và protein.", "Cellulose và glycoprotein.", "Chitin và các hạt dự trữ đường."], answer: 1, explanation: "Màng sinh chất của mọi tế bào sống đều có cấu trúc khảm động gồm lớp kép phospholipid và các phân tử protein." },
+
+            // BÀI 8 (51-61)
+            { id: "I-51", num: 51, part: "I", type: "mcq", topic: "Bài 8", question: "Đặc điểm nổi bật nào sau đây giúp phân biệt rõ ràng nhất giữa tế bào nhân thực và tế bào nhân sơ?", options: ["Có kích thước vô cùng nhỏ bé, chỉ nhìn thấy rõ dưới kính hiển vi quang học.", "Có thành màng sinh chất được cấu tạo hoàn toàn từ lớp kép peptidoglycan.", "Đã có nhân chính thức với màng nhân ngăn cách chất nhân và tế bào chất.", "Có ribosome làm nhiệm vụ duy nhất là tổng hợp các phân tử protein."], answer: 2, explanation: "Tế bào nhân thực có nhân hoàn chỉnh được bao bọc bởi màng nhân kép, ngăn cách vật chất di truyền với tế bào chất." },
+            { id: "I-52", num: 52, part: "I", type: "mcq", topic: "Bài 8", question: "Thành phần cấu trúc nào sau đây xuất hiện ở tế bào nhân thực mà không có ở tế bào nhân sơ?", options: ["Màng sinh chất và ribosome.", "Bộ khung xương tế bào, hệ thống nội màng và các bào quan có màng bao bọc.", "Khối tế bào chất và phân tử mang thông tin di truyền DNA.", "Các hạt dự trữ lipid và carbohydrate trong tế bào chất."], answer: 1, explanation: "Tế bào nhân thực có tổ chức phức tạp với bộ khung xương tế bào, hệ thống nội màng và các bào quan có màng (ti thể, lục lạp, Golgi...)." },
+            { id: "I-53", num: 53, part: "I", type: "mcq", topic: "Bài 8", question: "Nhóm sinh vật nào sau đây được cấu tạo hoàn toàn từ các tế bào nhân thực?", options: ["Vi khuẩn Lam và Archaea (Cổ khuẩn).", "Thực vật, động vật, nấm và sinh vật nhân thực đơn bào khác.", "Tất cả các loài vi sinh vật gây bệnh viêm loét dạ dày.", "Các hạt virus và vi khuẩn Gram dương."], answer: 1, explanation: "Giới Nguyên sinh (đơn bào nhân thực), Nấm, Thực vật và Động vật đều cấu tạo từ tế bào nhân thực." },
+            { id: "I-54", num: 54, part: "I", type: "mcq", topic: "Bài 8", question: "Bên trong nhân tế bào chứa cấu trúc nào mang thông tin di truyền điều khiển mọi hoạt động sống của tế bào?", options: ["Hệ enzyme hô hấp ti thể.", "Hạt dự trữ carbohydrate.", "Chất nhiễm sắc chứa DNA.", "Các phân tử RNA đơn tự do."], answer: 2, explanation: "Chất nhiễm sắc (gồm DNA liên kết với protein histone) nằm trong nhân chứa hệ gene điều khiển mọi hoạt động sống." },
+            { id: "I-55", num: 55, part: "I", type: "mcq", topic: "Bài 8", question: "Bào quan nào sau đây không có màng bao bọc, có dạng hình cầu đường kính khoảng 150 Å?", options: ["Ti thể.", "Lục lạp.", "Ribosome.", "Lysosome."], answer: 2, explanation: "Ribosome là bào quan không có màng bao bọc, cấu tạo từ rRNA và protein, là nơi tổng hợp protein." },
+            { id: "I-56", num: 56, part: "I", type: "mcq", topic: "Bài 8", question: "Đặc điểm cấu tạo nào giúp nhận biết lưới nội chất hạt so với lưới nội chất trơn?", options: ["Có màng chứa các enzyme quang hợp.", "Gồm các màng xếp răng lược tạo nhiều mào.", "Trên màng có đính các hạt ribosome.", "Được bao bọc bởi hai lớp màng trơn nhẵn."], answer: 2, explanation: "Mặt ngoài của màng lưới nội chất hạt có đính dày đặc các hạt ribosome nên nhìn sần sùi dưới kính hiển vi điện tử." },
+            { id: "I-57", num: 57, part: "I", type: "mcq", topic: "Bài 8", question: "Bào quan nào được ví như nơi tập trung chế biến, lắp ráp, đóng gói và phân phối sản phẩm của tế bào?", options: ["Ribosome.", "Bộ máy Golgi.", "Peroxysome.", "Trung thể."], answer: 1, explanation: "Bộ máy Golgi nhận các sản phẩm từ lưới nội chất, biến đổi, đóng gói vào túi tiết và phân phối đến nơi cần thiết." },
+            { id: "I-58", num: 58, part: "I", type: "mcq", topic: "Bài 8", question: "Lysosome là bào quan dạng túi có màng đơn chứa các loại enzyme nào?", options: ["Các enzyme quang hợp xúc tác cố định CO2.", "Các enzyme thủy phân protein, nucleic acid, carbohydrate, lipid.", "Các enzyme phân giải độc tố peroxide (H2O2).", "Các phức hệ tổng hợp năng lượng ATP synthase."], answer: 1, explanation: "Lysosome chứa nhiều enzyme thủy phân hoạt động ở môi trường acid, giúp tiêu hóa nội bào và phân hủy bào quan già." },
+            { id: "I-59", num: 59, part: "I", type: "mcq", topic: "Bài 8", question: "Đặc điểm cấu tạo màng của ti thể — \"nhà máy điện\" của tế bào là gì?", options: ["Là bào quan không có màng bao bọc.", "Có màng đơn, trên màng chứa nhiều ribosome đính kèm.", "Có màng kép, lớp màng ngoài trơn nhẵn, màng trong gấp nếp tạo nhiều mào.", "Có hai lớp màng song song, màng trong hoàn toàn không gấp khúc."], answer: 2, explanation: "Ti thể có 2 lớp màng: màng ngoài trơn nhẵn, màng trong gấp nếp sâu vào chất nền tạo các mào (cristae) chứa enzyme hô hấp." },
+            { id: "I-60", num: 60, part: "I", type: "mcq", topic: "Bài 8", question: "Cấu trúc thylakoid xếp chồng và nối thông với nhau trong lục lạp tạo nên cấu trúc gọi là gì?", options: ["Mào (cristae).", "Granum.", "Chất nền (stroma).", "Chất nền ngoại bào."], answer: 1, explanation: "Trong lục lạp, các túi dẹt thylakoid xếp chồng lên nhau tạo thành các cột gọi là granum (số nhiều: grana)." },
+            { id: "I-61", num: 61, part: "I", type: "mcq", topic: "Bài 8", question: "Thành tế bào của thực vật và nấm được cấu tạo chủ yếu lần lượt từ các hợp chất nào?", options: ["Peptidoglycan và chitin.", "Cellulose và chitin.", "Cellulose và tinh bột.", "Lipopolysaccharide và lignin."], answer: 1, explanation: "Thành tế bào thực vật cấu tạo chủ yếu từ cellulose, còn thành tế bào nấm cấu tạo từ chitin." },
+
+            // BÀI 10 (62-72)
+            { id: "I-62", num: 62, part: "I", type: "mcq", topic: "Bài 10", question: "Trao đổi chất qua màng tế bào thực chất là quá trình nào sau đây?", options: ["Quá trình tổng hợp các đại phân tử hữu cơ trong tế bào chất.", "Quá trình vận chuyển các chất ra, vào tế bào qua màng tế bào.", "Quá trình phân giải hoàn toàn glucose thành nước và CO2.", "Quá trình nhân đôi và truyền đạt thông tin di truyền DNA."], answer: 1, explanation: "Trao đổi chất qua màng tế bào là quá trình vận chuyển có chọn lọc các chất từ môi trường vào tế bào và ngược lại." },
+            { id: "I-63", num: 63, part: "I", type: "mcq", topic: "Bài 10", question: "Vận chuyển thụ động có đặc điểm nổi bật nào sau đây?", options: ["Khuếch tán các chất từ nơi có nồng độ chất tan thấp đến nơi có nồng độ cao và cần năng lượng.", "Khuếch tán các chất từ nơi có nồng độ chất tan cao đến nơi có nồng độ chất tan thấp và không cần tiêu tốn năng lượng.", "Chỉ vận chuyển các đại phân tử có kích thước rất lớn nhờ sự biến dạng liên tục của màng.", "Luôn cần sự xúc tác trực tiếp của các phức hệ enzyme tổng hợp chất hữu cơ."], answer: 1, explanation: "Vận chuyển thụ động diễn ra theo chiều gradient nồng độ (từ cao xuống thấp) và không tiêu tốn năng lượng ATP." },
+            { id: "I-64", num: 64, part: "I", type: "mcq", topic: "Bài 10", question: "Hình thức khuếch tán đơn giản qua màng tế bào cho phép những loại phân tử nào đi qua lớp kép phospholipid?", options: ["Các phân tử tích điện, ion có kích thước lớn và các hợp chất phân cực mạnh.", "Chỉ các đại phân tử hữu cơ phức tạp như chuỗi dài polypeptide.", "Những phân tử không phân cực và các phân tử có kích thước nhỏ như O2, CO2.", "Tất cả các loại amino acid và các nucleotide tự do có trong dịch mô."], answer: 2, explanation: "Lớp kép phospholipid kị nước chỉ cho phép các chất không phân cực (tan trong lipid) và phân tử khí nhỏ (O2, CO2) đi qua trực tiếp." },
+            { id: "I-65", num: 65, part: "I", type: "mcq", topic: "Bài 10", question: "Kênh protein chuyên biệt đảm nhận nhiệm vụ vận chuyển các phân tử nước qua màng tế bào với tốc độ rất nhanh có tên là gì?", options: ["Aquaporin.", "P-glycoprotein.", "Integrin.", "Fibronectin."], answer: 0, explanation: "Aquaporin là kênh protein xuyên màng chuyên biệt cho phép các phân tử nước thẩm thấu qua màng cực nhanh." },
+            { id: "I-66", num: 66, part: "I", type: "mcq", topic: "Bài 10", question: "Hiện tượng bão hoà kênh trong hình thức khuếch tán tăng cường xuất hiện khi nào?", options: ["Khi nồng độ chất tan bên ngoài màng giảm xuống bằng không.", "Khi tất cả các protein vận chuyển trên màng đều đang hoạt động hết công suất.", "Khi tế bào đột ngột bị mất nước và chuyển sang trạng thái co nguyên sinh.", "Khi màng tế bào dừng hoàn toàn mọi hoạt động trao đổi chất thụ động."], answer: 1, explanation: "Vì số lượng kênh/chất mang protein trên màng có hạn, khi tất cả đều tham gia vận chuyển tối đa sẽ xảy ra hiện tượng bão hòa kênh." },
+            { id: "I-67", num: 67, part: "I", type: "mcq", topic: "Bài 10", question: "Khi tế bào động vật được đặt trong môi trường ưu trương (nồng độ chất tan bên ngoài cao hơn tổng nồng độ chất tan trong tế bào), hiện tượng nào sẽ xảy ra?", options: ["Tế bào sẽ hút nước liên tục từ bên ngoài vào và bị trương to rồi vỡ ra.", "Nước trong tế bào thẩm thấu ra bên ngoài làm tế bào bị mất nước và co lại.", "Tế bào chất nguyên sinh co lại và tách hoàn toàn khỏi thành xenlulozo.", "Hình dạng và kích thước của tế bào hoàn toàn giữ vững ổn định không đổi."], answer: 1, explanation: "Trong môi trường ưu trương (thế nước bên ngoài thấp hơn bên trong), nước thoát ra ngoài khiến tế bào động vật bị co rúm lại." },
+            { id: "I-68", num: 68, part: "I", type: "mcq", topic: "Bài 10", question: "Vì sao dung dịch nước muối NaCl 0,9% được gọi là nước muối sinh lí đối với cơ thể người?", options: ["Vì nó là môi trường ưu trương mạnh làm vi khuẩn có hại bị tiêu diệt ngay lập tức.", "Vì nó là dung dịch đẳng trương với các tế bào ở người, giống như môi trường dịch mô.", "Vì nó là môi trường nhược trương giúp các tế bào niêm mạc tăng cường hút nước.", "Vì nó chứa một lượng lớn năng lượng ATP cung cấp trực tiếp cho hoạt động súc miệng."], answer: 1, explanation: "Nước muối NaCl 0,9% có áp suất thẩm thấu tương đương dịch nội bào và huyết tương (đẳng trương), không làm biến dạng tế bào." },
+            { id: "I-69", num: 69, part: "I", type: "mcq", topic: "Bài 10", question: "Đặc điểm cơ bản của hình thức vận chuyển chủ động (vận chuyển tích cực) qua màng tế bào là gì?", options: ["Vận chuyển các chất xuôi chiều gradient nồng độ và giải phóng năng lượng.", "Vận chuyển các chất ngược chiều gradient nồng độ và cần tiêu tốn năng lượng dưới dạng ATP.", "Chỉ diễn ra khi tế bào đã chết và màng sinh chất bị mất tính thấm chọn lọc.", "Khuếch tán trực tiếp qua lớp kép phospholipid mà không thông qua bất kỳ loại protein nào."], answer: 1, explanation: "Vận chuyển chủ động đưa chất tan từ nơi nồng độ thấp đến nơi nồng độ cao (ngược gradient) nên bắt buộc cần bơm protein và ATP." },
+            { id: "I-70", num: 70, part: "I", type: "mcq", topic: "Bài 10", question: "Một trong những cơ chế giúp tế bào ung thư hoặc kí sinh trùng sốt rét kháng lại thuốc điều trị là nhờ màng tế bào của chúng sở hữu cấu trúc nào hoạt động như những chiếc bơm đẩy thuốc ra ngoài?", options: ["Protein đa kháng thuốc (MDR) hay P-glycoprotein.", "Các kênh aquaporin bão hòa.", "Mối nối kín bằng các protein đặc biệt.", "Các phức hợp sợi collagen ngoại bào."], answer: 0, explanation: "Các bơm protein đa kháng thuốc (MDR / P-glycoprotein) sử dụng ATP để bơm thuốc điều trị ra khỏi tế bào, làm giảm hiệu quả thuốc." },
+            { id: "I-71", num: 71, part: "I", type: "mcq", topic: "Bài 10", question: "Đối với các đại phân tử có kích thước quá lớn như protein, đường đa hoặc DNA, tế bào vận chuyển chúng ra khỏi tế bào bằng hình thức nào sau đây nhờ sự biến dạng của màng?", options: ["Khuếch tán đơn giản.", "Thẩm thấu ngược.", "Xuất bào.", "Ẩm bào."], answer: 2, explanation: "Xuất bào là hình thức các túi tiết chứa đại phân tử hòa nhập với màng sinh chất để giải phóng chất ra ngoài tế bào." },
+            { id: "I-72", num: 72, part: "I", type: "mcq", topic: "Bài 10", question: "Một kênh aquaporin vận chuyển 3 tỉ phân tử nước trong 1 giây. Nếu có 4 kênh aquaporin cùng hoạt động trong 2 giây thì tổng số tỉ phân tử nước được vận chuyển là bao nhiêu?", options: ["6 tỉ phân tử.", "12 tỉ phân tử.", "24 tỉ phân tử.", "48 tỉ phân tử."], answer: 2, explanation: "Tổng số phân tử nước = 3 (tỉ/kênh/giây) × 4 (kênh) × 2 (giây) = 24 tỉ phân tử nước." },
+
+            // BÀI 12 (73-80)
+            { id: "I-73", num: 73, part: "I", type: "mcq", topic: "Bài 12", question: "Truyền tin tế bào được định nghĩa là gì?", options: ["Quá trình nhân đôi và sao chép hệ gene diễn ra liên tục bên trong nhân.", "Sự phát tán và nhận các phân tử tín hiệu qua lại giữa các tế bào.", "Sự tổng hợp trực tiếp các phân tử protein cấu trúc ở màng sinh chất.", "Quá trình phân giải hoàn toàn tinh bột thành các phân tử glucose đơn giản."], answer: 1, explanation: "Truyền tin tế bào là quá trình tế bào phát tán, tiếp nhận và đáp ứng lại các phân tử tín hiệu từ tế bào khác hoặc môi trường." },
+            { id: "I-74", num: 74, part: "I", type: "mcq", topic: "Bài 12", question: "Hình thức truyền tín hiệu trực tiếp giữa các tế bào động vật được thực hiện thông qua cấu trúc nào?", options: ["Các túi vận chuyển xuất bào.", "Mối liên kết hở (hoặc cầu sinh chất ở thực vật).", "Các thụ thể nội tiết ở xa.", "Mạch máu và hệ tuần hoàn trung ương."], answer: 1, explanation: "Tế bào động vật truyền tin trực tiếp qua các mối liên kết hở (gap junctions), còn tế bào thực vật qua cầu sinh chất." },
+            { id: "I-75", num: 75, part: "I", type: "mcq", topic: "Bài 12", question: "Kiểu truyền tin mà trong đó tín hiệu hormone được tiết vào máu để truyền tới các tế bào đích ở xa được gọi là gì?", options: ["Truyền tin trực tiếp.", "Truyền tin cận tiết.", "Truyền tin nội tiết.", "Truyền tin qua synapse."], answer: 2, explanation: "Truyền tin nội tiết là hình thức tuyến nội tiết tiết hormone vào máu theo hệ tuần hoàn đến tác động lên tế bào đích ở xa." },
+            { id: "I-76", num: 76, part: "I", type: "mcq", topic: "Bài 12", question: "Trong cơ thể người, chất dẫn truyền xung thần kinh được truyền qua khe synapse giữa tế bào thần kinh và tế bào đích thuộc hình thức truyền tin nào?", options: ["Truyền tin nội tiết.", "Truyền tin qua synapse.", "Truyền tin cận tiết.", "Truyền tin trực tiếp."], answer: 1, explanation: "Tế bào thần kinh giải phóng chất dẫn truyền thần kinh qua khe synapse hẹp tới tế bào đích gọi là truyền tin qua synapse." },
+            { id: "I-77", num: 77, part: "I", type: "mcq", topic: "Bài 12", question: "Thông tin các tế bào truyền cho nhau rất đa dạng, ngoài các đại phân tử hữu cơ, tế bào còn có thể truyền cho nhau phân tử chất khí nào dưới đây?", options: ["Khí CO2.", "Khí NO.", "Khí O2.", "Khí N2."], answer: 1, explanation: "Nitric oxide (NO) là một phân tử khí đóng vai trò tín hiệu quan trọng giúp giãn mạch máu ở động vật." },
+            { id: "I-78", num: 78, part: "I", type: "mcq", topic: "Bài 12", question: "Tiến trình truyền tin bên trong một tế bào bao gồm 3 giai đoạn diễn ra theo trình tự nào?", options: ["Truyền tín hiệu -> Tiếp nhận -> Đáp ứng.", "Tiếp nhận -> Truyền tín hiệu -> Đáp ứng.", "Đáp ứng -> Tiếp nhận -> Truyền tín hiệu.", "Tiếp nhận -> Đáp ứng -> Truyền tín hiệu."], answer: 1, explanation: "3 giai đoạn của truyền tin trong tế bào: (1) Tiếp nhận tín hiệu -> (2) Truyền tín hiệu (chuyển tiếp) -> (3) Đáp ứng tế bào." },
+            { id: "I-79", num: 79, part: "I", type: "mcq", topic: "Bài 12", question: "Đặc điểm liên kết giữa phân tử tín hiệu và protein thụ thể của tế bào tuân theo nguyên tắc nào sau đây?", options: ["Nguyên tắc bổ sung nghiêm ngặt giữa các nucleotide.", "Phù hợp đặc hiệu như chìa khoá với ổ khoá.", "Liên kết ngẫu nhiên không chọn lọc phụ thuộc vào nhiệt độ.", "Chỉ liên kết khi có sự biến dạng hoàn toàn của màng sinh chất."], answer: 1, explanation: "Mỗi thụ thể có vùng liên kết đặc hiệu chỉ khớp với một loại phân tử tín hiệu nhất định giống như chìa khóa với ổ khóa." },
+            { id: "I-80", num: 80, part: "I", type: "mcq", topic: "Bài 12", question: "Một ví dụ về hormone aldosterone có thể đi qua màng tế bào vào bên trong để liên kết với thụ thể nằm ở đâu?", options: ["Trên màng thylakoid.", "Trong tế bào chất.", "Trên màng nhân ngoài.", "Trong lòng lưới nội chất hạt."], answer: 1, explanation: "Aldosterone là hormone steroid tan trong lipid nên đi qua được lớp kép phospholipid và gắn với thụ thể nội bào trong tế bào chất." },
+
+            // ================= PHẦN II: 20 CÂU TRẮC NGHIỆM TRẢ LỜI NGẮN =================
+            { id: "II-1", num: 1, part: "II", type: "short", topic: "Học thuyết tế bào", question: "Học thuyết tế bào hiện đại bao gồm bao nhiêu nội dung chính?", acceptedAnswers: ["3"], displayAnswer: "3", explanation: "Học thuyết tế bào hiện đại gồm 3 nội dung chính: (1) Tất cả mọi sinh vật đều được cấu tạo từ một hoặc nhiều tế bào; (2) Tế bào là đơn vị cơ sở của sự sống; (3) Các tế bào được sinh ra từ các tế bào có trước." },
+            { id: "II-2", num: 2, part: "II", type: "short", topic: "Bài 4", question: "Bốn nguyên tố đa lượng C, H, O, N chiếm khoảng bao nhiêu phần trăm khối lượng vật chất sống?", acceptedAnswers: ["96", "96%"], displayAnswer: "96", explanation: "4 nguyên tố C, H, O, N chiếm khoảng 96% khối lượng vật chất sống của cơ thể." },
+            { id: "II-3", num: 3, part: "II", type: "short", topic: "Bài 4", question: "Mỗi nguyên tử carbon (C) có bao nhiêu electron hóa trị ở lớp ngoài cùng?", acceptedAnswers: ["4"], displayAnswer: "4", explanation: "Carbon (Z = 6) có cấu hình electron 1s² 2s² 2p², có 4 electron hóa trị ở lớp ngoài cùng." },
+            { id: "II-4", num: 4, part: "II", type: "short", topic: "Bài 4", question: "Một phân tử nước có thể hình thành tối đa bao nhiêu liên kết hydrogen với các phân tử nước xung quanh?", acceptedAnswers: ["4"], displayAnswer: "4", explanation: "Một phân tử H₂O tạo được tối đa 4 liên kết hydrogen với 4 phân tử nước lân cận." },
+            { id: "II-5", num: 5, part: "II", type: "short", topic: "Bài 7", question: "Cho các nhóm: (1) Vi khuẩn; (2) Vi khuẩn cổ; (3) Virus; (4) Động vật, động vật nguyên sinh; (5) Tảo, thực vật; (6) Nấm. Có bao nhiêu nhóm thuộc sinh vật nhân sơ?", acceptedAnswers: ["2", "2 (1, 2)", "2 (1,2)"], displayAnswer: "2 (gồm nhóm 1 và 2)", explanation: "Chỉ có (1) Vi khuẩn và (2) Vi khuẩn cổ thuộc sinh vật nhân sơ. Virus chưa có cấu tạo tế bào; các nhóm còn lại là sinh vật nhân thực." },
+            { id: "II-6", num: 6, part: "II", type: "short", topic: "Bài 7", question: "Dựa vào cấu tạo thành tế bào và đặc điểm nhuộm Gram, vi khuẩn được chia thành bao nhiêu nhóm?", acceptedAnswers: ["2"], displayAnswer: "2", explanation: "Dựa vào phương pháp nhuộm Gram, vi khuẩn được chia làm 2 nhóm: Vi khuẩn Gram dương (Gr+) và Vi khuẩn Gram âm (Gr-)." },
+            { id: "II-7", num: 7, part: "II", type: "short", topic: "Bài 7", question: "Một học sinh quan sát tiêu bản và đếm được 3 tế bào vi khuẩn. Biết mỗi tế bào vi khuẩn có 2 roi. Tổng số roi là bao nhiêu?", acceptedAnswers: ["6"], displayAnswer: "6", explanation: "Tổng số roi = 3 tế bào × 2 roi/tế bào = 6 roi." },
+            { id: "II-8", num: 8, part: "II", type: "short", topic: "Bài 7", question: "Quan sát hình cấu tạo tế bào vi khuẩn dưới đây. Bào quan tham gia quá trình tổng hợp protein được biểu thị bằng chú thích số mấy?", media: BACTERIA_SVG, acceptedAnswers: ["2"], displayAnswer: "2", explanation: "Chú thích các bộ phận: (1) Màng sinh chất, (2) Ribosome (nơi tổng hợp protein), (3) Vùng nhân, (4) Thành tế bào, (5) Roi, (6) Lông." },
+            { id: "II-9", num: 9, part: "II", type: "short", topic: "Bài 8", question: "Cho các đặc điểm: (1) Có màng sinh chất; (2) Có lục lạp; (3) Có vùng nhân; (4) Có hệ thống nội màng; (5) Có ribosome; (6) Có màng nhân; (7) Có thành peptidoglycan. Có bao nhiêu đặc điểm có thể gặp ở tế bào nhân thực?", acceptedAnswers: ["5", "5 (1, 2, 4, 5, 6)", "5 (1,2,4,5,6)"], displayAnswer: "5 (gồm 1, 2, 4, 5, 6)", explanation: "Các đặc điểm gặp ở tế bào nhân thực là: (1) Màng sinh chất, (2) Lục lạp (ở thực vật), (4) Hệ thống nội màng, (5) Ribosome, (6) Màng nhân. (3) và (7) chỉ có ở nhân sơ." },
+            { id: "II-10", num: 10, part: "II", type: "short", topic: "Bài 8", question: "Cho các đặc điểm: (1) Có màng sinh chất; (2) Tự dưỡng; (3) Dị dưỡng; (4) Có hệ thống nội màng; (5) Có thành chitin; (6) Có màng nhân; (7) Có thành peptidoglycan; (8) Có ribosome; (9) Có DNA; (10) Có thành cellulose. Có bao nhiêu đặc điểm của tế bào động vật điển hình?", acceptedAnswers: ["6", "6 (1, 3, 4, 6, 8, 9)", "6 (1,3,4,6,8,9)"], displayAnswer: "6 (gồm 1, 3, 4, 6, 8, 9)", explanation: "Tế bào động vật điển hình có 6 đặc điểm: (1) Màng sinh chất, (3) Dị dưỡng, (4) Hệ thống nội màng, (6) Màng nhân, (8) Ribosome, (9) DNA. Không có thành tế bào." },
+            { id: "II-11", num: 11, part: "II", type: "short", topic: "Bài 8", question: "Trong số các bào quan: ti thể, ribosome, peroxisome và lục lạp, có bao nhiêu bào quan không có màng bao bọc?", acceptedAnswers: ["1"], displayAnswer: "1", explanation: "Chỉ có 1 bào quan không có màng bao bọc là ribosome (ti thể và lục lạp có màng kép; peroxisome có màng đơn)." },
+            { id: "II-12", num: 12, part: "II", type: "short", topic: "Bài 10", question: "Một kênh aquaporin vận chuyển 3 tỉ phân tử nước trong 1 giây. Nếu có 4 kênh cùng hoạt động trong 2 giây thì tổng số tỉ phân tử nước được vận chuyển là bao nhiêu?", acceptedAnswers: ["24"], displayAnswer: "24", explanation: "Tổng số tỉ phân tử nước = 3 × 4 × 2 = 24 (tỉ phân tử)." },
+            { id: "II-13", num: 13, part: "II", type: "short", topic: "Bài 10", question: "Khi nghỉ ngơi, các tế bào trong cơ thể sử dụng tới 40% năng lượng cho vận chuyển chủ động. Nếu một tế bào có 500 đơn vị năng lượng thì có bao nhiêu đơn vị năng lượng được sử dụng cho vận chuyển chủ động?", acceptedAnswers: ["200"], displayAnswer: "200", explanation: "Năng lượng cho vận chuyển chủ động = 500 × 40% = 200 đơn vị năng lượng." },
+            { id: "II-14", num: 14, part: "II", type: "short", topic: "Bài 10", question: "Tế bào thận sử dụng tới 90% năng lượng cho hoạt động lọc máu và bơm amino acid, glucose từ nước tiểu trở lại máu. Nếu một tế bào thận có 800 đơn vị năng lượng thì có bao nhiêu đơn vị năng lượng được sử dụng cho các hoạt động này?", acceptedAnswers: ["720"], displayAnswer: "720", explanation: "Năng lượng sử dụng = 800 × 90% = 720 đơn vị năng lượng." },
+            { id: "II-15", num: 15, part: "II", type: "short", topic: "Bài 10", question: "Dựa vào nồng độ chất tan của môi trường bên ngoài so với bên trong tế bào, có bao nhiêu loại môi trường?", acceptedAnswers: ["3"], displayAnswer: "3", explanation: "Có 3 loại môi trường: Môi trường ưu trương, môi trường đẳng trương và môi trường nhược trương." },
+            { id: "II-16", num: 16, part: "II", type: "short", topic: "Bài 10", question: "Cho các hình thức vận chuyển chất qua màng tế bào: (1) Khuếch tán trực tiếp qua lớp phospholipid kép; (2) Khuếch tán qua protein màng; (3) Thẩm thấu; (4) Vận chuyển chủ động; (5) Nhập bào; (6) Xuất bào. Có bao nhiêu hình thức vận chuyển thụ động được liệt kê?", acceptedAnswers: ["3", "3 (1, 2, 3)", "3 (1,2,3)"], displayAnswer: "3 (gồm 1, 2, 3)", explanation: "Có 3 hình thức vận chuyển thụ động là: (1) Khuếch tán trực tiếp qua lớp phospholipid kép, (2) Khuếch tán qua kênh protein màng, (3) Thẩm thấu." },
+            { id: "II-17", num: 17, part: "II", type: "short", topic: "Bài 12", question: "Trong cơ thể đa bào, tín hiệu truyền từ tế bào này tới tế bào khác được thực hiện theo bao nhiêu cách chủ yếu?", acceptedAnswers: ["4"], displayAnswer: "4", explanation: "Có 4 kiểu truyền tin chủ yếu giữa các tế bào: truyền tin trực tiếp, truyền tin cận tiết, truyền tin nội tiết và truyền tin qua synapse." },
+            { id: "II-18", num: 18, part: "II", type: "short", topic: "Bài 12", question: "Quá trình truyền tin trong tế bào gồm bao nhiêu giai đoạn chính?", acceptedAnswers: ["3"], displayAnswer: "3", explanation: "Quá trình truyền tin trong tế bào gồm 3 giai đoạn chính: Tiếp nhận tín hiệu -> Truyền tín hiệu -> Đáp ứng." },
+            { id: "II-19", num: 19, part: "II", type: "short", topic: "Bài 12", question: "Trong quá trình truyền tin tế bào, giai đoạn chuyển tiếp tín hiệu diễn ra ở giai đoạn thứ mấy?", acceptedAnswers: ["2"], displayAnswer: "2", explanation: "Trình tự: (1) Tiếp nhận -> (2) Chuyển tiếp/Truyền tín hiệu -> (3) Đáp ứng. Vậy chuyển tiếp tín hiệu ở giai đoạn thứ 2." },
+            { id: "II-20", num: 20, part: "II", type: "short", topic: "Bài 12", question: "Epinephrine kích thích tế bào gan phân giải glycogen thành glucose nhưng lại kích thích tế bào cơ tim co bóp mạnh hơn. Cùng một loại tín hiệu này gây ra bao nhiêu đáp ứng khác nhau trong ví dụ trên?", acceptedAnswers: ["2"], displayAnswer: "2", explanation: "Cùng một phân tử tín hiệu Epinephrine nhưng gắn vào thụ thể trên 2 loại tế bào đích khác nhau tạo ra 2 đáp ứng sinh lí khác nhau (gan phân giải glycogen; cơ tim co bóp mạnh)." }
+        ];
+
+        // =========================================================================
+        // 3. CẤU HÌNH 4 BỘ ÔN TẬP (30 CÂU/BỘ) + 1 ĐỀ THI THỬ CHUẨN 60 CÂU (45 PHÚT)
+        // =========================================================================
+        const EXAM_DURATION_SECONDS = 45 * 60; // 45 phút = 2700 giây
+
+        const QUIZ_SETS = [
+            {
+                id: "set1",
+                title: "Bộ 1: Nền tảng & Hóa học tế bào",
+                subtitle: "Bài 1 – Bài 4 (Trắc nghiệm ABCD)",
+                description: "Gồm 30 câu đầu tiên Phần I (Câu 1 – 30): Giới thiệu Sinh học, Phương pháp nghiên cứu, Cấp độ tổ chức sống & Nguyên tố hóa học.",
+                badge: "30 Câu ABCD",
+                totalCount: 30,
+                isExam60: false,
+                getQuestions: () => QUESTIONS.slice(0, 30)
+            },
+            {
+                id: "set2",
+                title: "Bộ 2: Phân tử sinh học & Cấu trúc tế bào",
+                subtitle: "Bài 4 – Bài 8 (Trắc nghiệm ABCD)",
+                description: "Gồm 30 câu tiếp theo Phần I (Câu 31 – 60): Nước, Carbohydrate, Lipid, Protein, Nucleic acid, Tế bào nhân sơ & nhân thực.",
+                badge: "30 Câu ABCD",
+                totalCount: 30,
+                isExam60: false,
+                getQuestions: () => QUESTIONS.slice(30, 60)
+            },
+            {
+                id: "set3",
+                title: "Bộ 3: Vận chuyển qua màng & Truyền tin",
+                subtitle: "Bài 10 – Bài 12 & Trả lời ngắn (P1)",
+                description: "Gồm 20 câu cuối Phần I (Câu 61 – 80) kết hợp 10 câu đầu Phần II (Trả lời ngắn Câu 1 – 10 có sơ đồ tế bào vi khuẩn).",
+                badge: "20 ABCD + 10 Ngắn",
+                totalCount: 30,
+                isExam60: false,
+                getQuestions: () => [...QUESTIONS.slice(60, 80), ...QUESTIONS.slice(80, 90)]
+            },
+            {
+                id: "set4",
+                title: "Bộ 4: Chinh phục Trả lời ngắn & Tổng ôn",
+                subtitle: "Trả lời ngắn (P2) & 20 câu ôn tập",
+                description: "Gồm 10 câu cuối Phần II (Câu 11 – 20 trả lời ngắn) kết hợp 20 câu trắc nghiệm chọn lọc ngẫu nhiên từ Phần I.",
+                badge: "10 Ngắn + 20 Ôn tập",
+                totalCount: 30,
+                isExam60: false,
+                getQuestions: () => {
+                    const part2Last10 = QUESTIONS.slice(90, 100);
+                    const pool80 = [...QUESTIONS.slice(0, 80)].sort(() => Math.random() - 0.5).slice(0, 20);
+                    return [...part2Last10, ...pool80];
+                }
+            },
+            {
+                id: "exam60",
+                title: "Thi thử chuẩn 60 câu (45 phút)",
+                subtitle: "48 Câu ABCD + 12 Câu Trả lời ngắn",
+                description: "Đề thi mô phỏng thực tế 60 câu đúng tỉ lệ đề cương (80% trắc nghiệm ABCD, 20% trả lời ngắn) kèm đồng hồ đếm ngược 45 phút.",
+                badge: "Đề Thi 60 Câu • 45p",
+                totalCount: 60,
+                isExam60: true,
+                getQuestions: () => {
+                    const part1Random48 = [...QUESTIONS.slice(0, 80)].sort(() => Math.random() - 0.5).slice(0, 48);
+                    const part2Random12 = [...QUESTIONS.slice(80, 100)].sort(() => Math.random() - 0.5).slice(0, 12);
+                    return [...part1Random48, ...part2Random12];
+                }
+            }
+        ];
+
+        // =========================================================================
+        // 4. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ (LOCALSTORAGE)
+        // =========================================================================
+        const STORAGE_KEY = "sinh10_quiz_progress_v2";
+        const HISTORY_STORAGE_KEY = "sinh10_completion_history_v1";
+        const LAST_NAME_STORAGE_KEY = "sinh10_last_student_name_v1";
+
+        let progressData = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        let completionHistory = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || "[]");
+        let lastStudentName = localStorage.getItem(LAST_NAME_STORAGE_KEY) || "";
+        let pendingQuizParams = null;
+
+        function formatCompletedDateTime(dateObj = new Date()) {
+            const hh = String(dateObj.getHours()).padStart(2, "0");
+            const mm = String(dateObj.getMinutes()).padStart(2, "0");
+            const ss = String(dateObj.getSeconds()).padStart(2, "0");
+            const dd = String(dateObj.getDate()).padStart(2, "0");
+            const mo = String(dateObj.getMonth() + 1).padStart(2, "0");
+            const yyyy = dateObj.getFullYear();
+            return `${hh}:${mm}:${ss} - ${dd}/${mo}/${yyyy}`;
+        }
+
+        function escapeHTML(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function updateHeaderHistoryBadge() {
+            const badge = document.getElementById("header-history-count");
+            if (badge) badge.textContent = completionHistory.length;
+        }
+
+        function saveProgress(setId, score10, correctCount, totalCount) {
+            const prev = progressData[setId] || { attempts: 0, bestScore: 0, bestCorrect: 0, totalCount: totalCount };
+            progressData[setId] = {
+                attempts: prev.attempts + 1,
+                bestScore: Math.max(prev.bestScore, score10),
+                bestCorrect: Math.max(prev.bestCorrect, correctCount),
+                totalCount: totalCount,
+                lastScore: score10,
+                lastDate: new Date().toLocaleDateString("vi-VN")
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(progressData));
+        }
+
+        function saveCompletionRecord({ studentName, setId, setTitle, isExam60, score10, correctCount, totalCount, durationSeconds }) {
+            const record = {
+                id: "rec_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                studentName: studentName.trim(),
+                setId,
+                setTitle,
+                isExam60: Boolean(isExam60),
+                score10: Number(score10.toFixed(2)),
+                correctCount,
+                totalCount,
+                durationText: formatTime(durationSeconds),
+                completedAt: formatCompletedDateTime(new Date())
+            };
+            completionHistory.unshift(record);
+            localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(completionHistory));
+            updateHeaderHistoryBadge();
+        }
+
+        let state = {
+            view: "home", // 'home' | 'quiz' | 'result'
+            studentName: "",
+            currentSet: null,
+            questions: [],
+            currentIndex: 0,
+            userAnswers: {},
+            flagged: {},
+            defaultInstantFeedback: true,
+            instantFeedback: true,
+            isSubmitted: false,
+            // Timer state
+            isCountdown: false,
+            remainingSeconds: EXAM_DURATION_SECONDS,
+            elapsedSeconds: 0,
+            isPaused: false,
+            timerInterval: null,
+            // Result & Retry state
+            resultFilter: "ALL",
+            isRetryWrongMode: false,
+            // Home history filter
+            historyFilter: "ALL"
+        };
+
+        // =========================================================================
+        // 5. TIỆN ÍCH CHẤM ĐIỂM, ĐỒNG HỒ & MODAL
+        // =========================================================================
+        function normalizeShortAnswer(str) {
+            if (str === null || str === undefined) return "";
+            return String(str).trim().toLowerCase().replace(/\s+/g, " ");
+        }
+
+        function checkQuestionCorrect(q, userAns) {
+            if (userAns === undefined || userAns === null || userAns === "") return false;
+            if (q.type === "mcq") {
+                return Number(userAns) === q.answer;
+            } else {
+                const normUser = normalizeShortAnswer(userAns);
+                return q.acceptedAnswers.some(acc => normalizeShortAnswer(acc) === normUser);
+            }
+        }
+
+        function showModal({ title, message, confirmText = "Đồng ý", cancelText = null, onConfirm = null, type = "info" }) {
+            const modal = document.getElementById("custom-modal");
+            const iconEl = document.getElementById("modal-icon");
+            const titleEl = document.getElementById("modal-title");
+            const msgEl = document.getElementById("modal-message");
+            const btnsEl = document.getElementById("modal-buttons");
+
+            titleEl.textContent = title;
+            msgEl.innerHTML = message;
+
+            if (type === "warning") {
+                iconEl.className = "w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mb-4 mx-auto";
+                iconEl.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
+            } else {
+                iconEl.className = "w-12 h-12 rounded-full bg-bio-100 text-bio-600 flex items-center justify-center mb-4 mx-auto";
+                iconEl.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            }
+
+            btnsEl.innerHTML = "";
+            if (cancelText) {
+                const cancelBtn = document.createElement("button");
+                cancelBtn.className = "px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors flex-1";
+                cancelBtn.textContent = cancelText;
+                cancelBtn.onclick = closeModal;
+                btnsEl.appendChild(cancelBtn);
+            }
+
+            const okBtn = document.createElement("button");
+            okBtn.className = "px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-bio-600 hover:bg-bio-700 shadow-sm transition-colors flex-1";
+            okBtn.textContent = confirmText;
+            okBtn.onclick = () => {
+                closeModal();
+                if (onConfirm) onConfirm();
+            };
+            btnsEl.appendChild(okBtn);
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("custom-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function formatTime(sec) {
+            const safeSec = Math.max(0, sec);
+            const m = Math.floor(safeSec / 60).toString().padStart(2, "0");
+            const s = (safeSec % 60).toString().padStart(2, "0");
+            return `${m}:${s}`;
+        }
+
+        function stopTimer() {
+            if (state.timerInterval) {
+                clearInterval(state.timerInterval);
+                state.timerInterval = null;
+            }
+        }
+
+        function updateTimerDOM() {
+            const timerEl = document.getElementById("quiz-timer");
+            const timerBox = document.getElementById("quiz-timer-box");
+            if (!timerEl) return;
+
+            if (state.isCountdown) {
+                timerEl.textContent = formatTime(state.remainingSeconds);
+                if (timerBox) {
+                    if (state.remainingSeconds <= 300) {
+                        timerBox.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-100 text-rose-700 border border-rose-300 text-xs sm:text-sm font-mono font-bold animate-pulse";
+                    } else {
+                        timerBox.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-mono font-bold";
+                    }
+                }
+            } else {
+                timerEl.textContent = formatTime(state.elapsedSeconds);
+            }
+        }
+
+        function startTimer() {
+            stopTimer();
+            state.timerInterval = setInterval(() => {
+                if (state.isPaused) return;
+                state.elapsedSeconds++;
+                if (state.isCountdown) {
+                    state.remainingSeconds--;
+                    updateTimerDOM();
+                    if (state.remainingSeconds <= 0) {
+                        stopTimer();
+                        showModal({
+                            title: "Hết thời gian làm bài!",
+                            message: "Thời gian 45 phút cho bài thi thử 60 câu đã kết thúc. Hệ thống sẽ tự động chấm điểm bài làm của bạn.",
+                            confirmText: "Xem kết quả ngay",
+                            type: "warning",
+                            onConfirm: submitQuiz
+                        });
+                        submitQuiz();
+                    }
+                } else {
+                    updateTimerDOM();
+                }
+            }, 1000);
+        }
+
+        function togglePauseTimer() {
+            state.isPaused = !state.isPaused;
+            render();
+        }
+
+        function confirmResetTimer() {
+            showModal({
+                title: "Đặt lại thời gian?",
+                message: state.isCountdown
+                    ? "Đồng hồ đếm ngược sẽ được đặt lại về <strong>45:00</strong>. Các câu trả lời của bạn vẫn được giữ nguyên."
+                    : "Đồng hồ đếm giờ sẽ được đặt lại về <strong>00:00</strong>.",
+                confirmText: "Đặt lại",
+                cancelText: "Hủy",
+                type: "info",
+                onConfirm: () => {
+                    state.elapsedSeconds = 0;
+                    state.remainingSeconds = EXAM_DURATION_SECONDS;
+                    state.isPaused = false;
+                    render();
+                }
+            });
+        }
+
+        // =========================================================================
+        // 6. ĐIỀU HƯỚNG & BƯỚC NHẬP TÊN HỌC SINH TRƯỚC KHI VÀO LÀM BÀI
+        // =========================================================================
+        function goHome() {
+            if (state.view === "quiz" && !state.isSubmitted && Object.keys(state.userAnswers).length > 0) {
+                showModal({
+                    title: "Rời khỏi bài làm?",
+                    message: "Tiến trình làm bài hiện tại của bạn chưa được nộp và sẽ bị mất. Bạn có chắc muốn quay về trang chủ?",
+                    confirmText: "Rời khỏi",
+                    cancelText: "Tiếp tục làm",
+                    type: "warning",
+                    onConfirm: () => {
+                        stopTimer();
+                        state.view = "home";
+                        render();
+                    }
+                });
+                return;
+            }
+            stopTimer();
+            state.view = "home";
+            render();
+        }
+
+        function promptStudentName(setId, customQuestions = null, isRetry = false) {
+            const setObj = QUIZ_SETS.find(s => s.id === setId) || QUIZ_SETS[0];
+            pendingQuizParams = { setId, customQuestions, isRetry };
+
+            const modal = document.getElementById("name-entry-modal");
+            const badgeEl = document.getElementById("name-modal-badge");
+            const subEl = document.getElementById("name-modal-subtitle");
+            const inputEl = document.getElementById("student-name-input");
+            const errEl = document.getElementById("student-name-error");
+            const recentBox = document.getElementById("recent-name-suggestion");
+            const recentBtn = document.getElementById("recent-name-btn");
+
+            badgeEl.textContent = isRetry
+                ? `Ôn lại câu sai • ${setObj.title}`
+                : `${setObj.title} (${setObj.badge})`;
+            badgeEl.className = setObj.isExam60
+                ? "inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold mb-2"
+                : "inline-block px-3 py-1 rounded-full bg-bio-50 text-bio-700 border border-bio-200 text-xs font-bold mb-2";
+
+            subEl.textContent = setObj.isExam60
+                ? "Bạn sắp bước vào bài Thi thử chuẩn 60 câu (45 phút). Nhập họ và tên để bắt đầu tính giờ!"
+                : "Vui lòng nhập họ và tên học sinh trước khi bắt đầu làm bộ đề này.";
+
+            // Để trống ô nhập nếu người dùng muốn nhập tên học sinh khác, đồng thời hiện nút gợi ý tên gần nhất
+            inputEl.value = "";
+            errEl.classList.add("hidden");
+
+            const savedRecent = (state.studentName || lastStudentName || "").trim();
+            if (savedRecent) {
+                recentBox.classList.remove("hidden");
+                recentBtn.textContent = savedRecent;
+            } else {
+                recentBox.classList.add("hidden");
+            }
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            setTimeout(() => {
+                inputEl.focus();
+            }, 60);
+        }
+
+        function useRecentStudentName() {
+            const inputEl = document.getElementById("student-name-input");
+            const savedRecent = (state.studentName || lastStudentName || "").trim();
+            if (inputEl && savedRecent) {
+                inputEl.value = savedRecent;
+                clearNameError();
+                inputEl.focus();
+            }
+        }
+
+        function closeNameEntryModal() {
+            const modal = document.getElementById("name-entry-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            pendingQuizParams = null;
+        }
+
+        function clearNameError() {
+            const errEl = document.getElementById("student-name-error");
+            if (errEl) errEl.classList.add("hidden");
+        }
+
+        function confirmStartWithName() {
+            const inputEl = document.getElementById("student-name-input");
+            const errEl = document.getElementById("student-name-error");
+            const rawName = (inputEl ? inputEl.value : "").trim();
+
+            if (!rawName) {
+                errEl.classList.remove("hidden");
+                inputEl.focus();
+                return;
+            }
+
+            lastStudentName = rawName;
+            localStorage.setItem(LAST_NAME_STORAGE_KEY, rawName);
+
+            const params = pendingQuizParams;
+            closeNameEntryModal();
+            if (params) {
+                startQuiz(params.setId, params.customQuestions, params.isRetry, rawName);
+            }
+        }
+
+        function startQuiz(setId, customQuestions = null, isRetry = false, confirmedName = "") {
+            const setObj = QUIZ_SETS.find(s => s.id === setId) || QUIZ_SETS[0];
+            const qs = customQuestions || setObj.getQuestions();
+
+            state.view = "quiz";
+            state.studentName = confirmedName || state.studentName || lastStudentName || "Học sinh";
+            state.currentSet = setObj;
+            state.questions = qs;
+            state.currentIndex = 0;
+            state.userAnswers = {};
+            state.flagged = {};
+            state.isSubmitted = false;
+            state.isRetryWrongMode = isRetry;
+            state.isPaused = false;
+            state.elapsedSeconds = 0;
+
+            if (setObj.isExam60 && !isRetry) {
+                state.isCountdown = true;
+                state.remainingSeconds = EXAM_DURATION_SECONDS;
+                state.instantFeedback = false; // Thi thử 60 câu mặc định nộp mới chấm
+            } else {
+                state.isCountdown = false;
+                state.instantFeedback = state.defaultInstantFeedback;
+            }
+
+            startTimer();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function render() {
+            updateHeaderHistoryBadge();
+            const container = document.getElementById("app-container");
+            if (state.view === "home") {
+                container.innerHTML = renderHomeView();
+            } else if (state.view === "quiz") {
+                container.innerHTML = renderQuizView();
+            } else if (state.view === "result") {
+                container.innerHTML = renderResultView();
+            }
+        }
+
+        // -------------------------------------------------------------------------
+        // MÀN HÌNH 1: TRANG CHỦ CHỌN BỘ ĐỀ & BẢNG DANH SÁCH HOÀN THÀNH
+        // -------------------------------------------------------------------------
+        function renderHomeView() {
+            const completedSets = Object.keys(progressData).length;
+            const totalSets = QUIZ_SETS.length;
+
+            return `
+                <div class="fade-in space-y-6 sm:space-y-8">
+                    <!-- Hero Banner -->
+                    <div class="bg-gradient-to-br from-bio-600 via-emerald-600 to-teal-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-bio-600/15 relative overflow-hidden">
+                        <div class="relative z-10 max-w-2xl">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide mb-3">
+                                <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+                                ĐỀ CƯƠNG ÔN TẬP SINH HỌC 10 • LỚP 10A2
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2.5">
+                                Luyện đề 30 câu & Thi thử chuẩn 60 câu
+                            </h2>
+                            <p class="text-emerald-50 text-sm sm:text-base leading-relaxed mb-5">
+                                Đầy đủ 80 câu trắc nghiệm ABCD và 20 câu trả lời ngắn được chia thành 4 bộ luyện tập (30 câu/bộ) cùng 1 đề thi thử chuẩn 60 câu (45 phút).
+                            </p>
+                            
+                            <!-- Toggle Chế độ luyện tập cho 4 bộ ôn tập -->
+                            <div class="inline-flex flex-wrap items-center gap-2 sm:gap-3 bg-black/15 backdrop-blur-sm p-2.5 rounded-2xl border border-white/15">
+                                <span class="text-xs font-medium text-emerald-100 pl-1">Chế độ bộ 30 câu:</span>
+                                <button onclick="toggleDefaultMode(true)" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${state.defaultInstantFeedback ? 'bg-white text-bio-700 shadow-sm' : 'text-white hover:bg-white/10'}">
+                                    ⚡ Xem đáp án ngay
+                                </button>
+                                <button onclick="toggleDefaultMode(false)" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${!state.defaultInstantFeedback ? 'bg-white text-bio-700 shadow-sm' : 'text-white hover:bg-white/10'}">
+                                    📝 Nộp bài mới chấm
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <svg class="hidden md:block absolute right-6 bottom-0 w-56 h-56 text-white/10 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                        </svg>
+                    </div>
+
+                    <!-- Thanh tổng quan tiến độ -->
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-bio-50 text-bio-600 flex items-center justify-center font-bold text-base shrink-0">
+                                ${completedSets}/${totalSets}
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-800">Tiến độ chinh phục các bộ đề</h3>
+                                <p class="text-xs text-slate-500">Đã hoàn thành ${completedSets} trên ${totalSets} bài luyện tập & thi thử</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-full sm:w-44 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-bio-500 rounded-full transition-all duration-500" style="width: ${(completedSets / totalSets) * 100}%"></div>
+                            </div>
+                            ${completedSets > 0 ? `<button onclick="resetAllProgress()" class="text-xs text-slate-400 hover:text-rose-500 underline shrink-0">Xóa tiến độ</button>` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Danh sách 5 bộ đề -->
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-800">Chọn bộ đề ôn tập & thi thử</h3>
+                            <span class="text-xs text-slate-500 font-medium">Kho 100 câu chuẩn hóa</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                            ${QUIZ_SETS.map((set) => renderSetCard(set)).join("")}
+                        </div>
+                    </div>
+
+                    <!-- Bảng Danh sách những người đã hoàn thành bài -->
+                    ${renderCompletionHistorySection()}
+                </div>
+            `;
+        }
+
+        function renderCompletionHistorySection() {
+            const filteredRecords = completionHistory.filter(rec => {
+                if (state.historyFilter === "ALL") return true;
+                return rec.setId === state.historyFilter;
+            });
+
+            return `
+                <div id="completion-history-section" class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/80 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="w-8 h-8 rounded-xl bg-bio-100 text-bio-700 flex items-center justify-center font-bold text-sm">📋</span>
+                                <h3 class="text-lg font-bold text-slate-800">Danh sách học sinh đã hoàn thành bài</h3>
+                                <span class="px-2.5 py-0.5 rounded-full bg-bio-50 text-bio-700 border border-bio-200 text-xs font-bold">
+                                    ${completionHistory.length} lượt
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Ghi nhận họ tên, bài đã hoàn thành (Bộ 1–4 & Thi thử 60 câu), điểm số và ngày giờ nộp bài cụ thể.</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select onchange="setHistoryFilter(this.value)" class="px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-bio-500">
+                                <option value="ALL" ${state.historyFilter === 'ALL' ? 'selected' : ''}>Tất cả bài làm (${completionHistory.length})</option>
+                                ${QUIZ_SETS.map(s => {
+                                    const count = completionHistory.filter(r => r.setId === s.id).length;
+                                    return `<option value="${s.id}" ${state.historyFilter === s.id ? 'selected' : ''}>${s.title} (${count})</option>`;
+                                }).join("")}
+                            </select>
+
+                            ${completionHistory.length > 0 ? `
+                                <button onclick="confirmClearHistory()" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors">
+                                    Xóa danh sách
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    ${filteredRecords.length === 0 ? `
+                        <div class="text-center py-10 px-4 bg-slate-50/70 rounded-2xl border border-dashed border-slate-200">
+                            <p class="text-sm font-semibold text-slate-600 mb-1">Chưa có lượt hoàn thành nào được ghi nhận</p>
+                            <p class="text-xs text-slate-400">Hãy chọn một bộ đề hoặc đề Thi thử 60 câu ở trên, nhập họ tên và nộp bài để xuất hiện tại đây!</p>
+                        </div>
+                    ` : `
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-50/80">
+                                        <th class="py-3 px-3.5 rounded-tl-xl">#</th>
+                                        <th class="py-3 px-3.5">Họ và tên</th>
+                                        <th class="py-3 px-3.5">Bài đã hoàn thành</th>
+                                        <th class="py-3 px-3.5">Kết quả</th>
+                                        <th class="py-3 px-3.5">Thời gian làm</th>
+                                        <th class="py-3 px-3.5 rounded-tr-xl">Ngày giờ hoàn thành</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                                    ${filteredRecords.map((rec, i) => {
+                                        const scoreBadge = rec.score10 >= 8
+                                            ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                                            : (rec.score10 >= 5 ? "bg-amber-100 text-amber-800 border-amber-300" : "bg-rose-100 text-rose-800 border-rose-300");
+                                        const setBadge = rec.isExam60
+                                            ? "bg-amber-50 text-amber-800 border-amber-200"
+                                            : "bg-bio-50 text-bio-700 border-bio-200";
+                                        return `
+                                            <tr class="hover:bg-slate-50/80 transition-colors">
+                                                <td class="py-3 px-3.5 font-bold text-slate-400">${i + 1}</td>
+                                                <td class="py-3 px-3.5 font-bold text-slate-800 whitespace-nowrap">
+                                                    <div class="flex items-center gap-2">
+                                                        <span class="w-7 h-7 rounded-full bg-bio-100 text-bio-700 flex items-center justify-center text-xs font-extrabold shrink-0">
+                                                            ${escapeHTML(rec.studentName.charAt(0).toUpperCase())}
+                                                        </span>
+                                                        <span>${escapeHTML(rec.studentName)}</span>
+                                                    </div>
+                                                </td>
+                                                <td class="py-3 px-3.5">
+                                                    <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold border ${setBadge}">
+                                                        ${escapeHTML(rec.setTitle)}
+                                                    </span>
+                                                </td>
+                                                <td class="py-3 px-3.5 whitespace-nowrap">
+                                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border ${scoreBadge}">
+                                                        ${rec.score10.toFixed(2)} đ
+                                                    </span>
+                                                    <span class="text-xs text-slate-500 ml-1">(${rec.correctCount}/${rec.totalCount})</span>
+                                                </td>
+                                                <td class="py-3 px-3.5 font-mono text-xs text-slate-600 whitespace-nowrap">
+                                                    ⏱ ${escapeHTML(rec.durationText)}
+                                                </td>
+                                                <td class="py-3 px-3.5 text-xs font-medium text-slate-600 whitespace-nowrap">
+                                                    📅 ${escapeHTML(rec.completedAt)}
+                                                </td>
+                                            </tr>
+                                        `;
+                                    }).join("")}
+                                </tbody>
+                            </table>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function setHistoryFilter(val) {
+            state.historyFilter = val;
+            render();
+        }
+
+        function scrollToHistorySection() {
+            if (state.view !== "home") {
+                if (state.view === "quiz" && !state.isSubmitted && Object.keys(state.userAnswers).length > 0) {
+                    showModal({
+                        title: "Rời khỏi bài làm?",
+                        message: "Tiến trình làm bài hiện tại chưa được nộp. Bạn có muốn quay về trang chủ để xem bảng hoàn thành?",
+                        confirmText: "Xem bảng hoàn thành",
+                        cancelText: "Làm tiếp",
+                        type: "warning",
+                        onConfirm: () => {
+                            stopTimer();
+                            state.view = "home";
+                            render();
+                            setTimeout(() => {
+                                const el = document.getElementById("completion-history-section");
+                                if (el) el.scrollIntoView({ behavior: "smooth" });
+                            }, 50);
+                        }
+                    });
+                    return;
+                }
+                stopTimer();
+                state.view = "home";
+                render();
+            }
+            setTimeout(() => {
+                const el = document.getElementById("completion-history-section");
+                if (el) el.scrollIntoView({ behavior: "smooth" });
+            }, 50);
+        }
+
+        function confirmClearHistory() {
+            showModal({
+                title: "Xóa danh sách hoàn thành?",
+                message: "Tất cả lịch sử tên học sinh, điểm số và ngày giờ hoàn thành bài sẽ bị xóa vĩnh viễn. Bạn chắc chắn chứ?",
+                confirmText: "Xóa danh sách",
+                cancelText: "Hủy",
+                type: "warning",
+                onConfirm: () => {
+                    completionHistory = [];
+                    localStorage.removeItem(HISTORY_STORAGE_KEY);
+                    updateHeaderHistoryBadge();
+                    render();
+                }
+            });
+        }
+
+        function renderSetCard(set) {
+            const prog = progressData[set.id];
+            const isExam = set.isExam60;
+            const cardBorder = isExam ? "border-amber-300 ring-2 ring-amber-500/10 bg-gradient-to-b from-amber-50/40 to-white" : (prog ? "border-bio-200 bg-white" : "border-slate-200/90 bg-white");
+            const badgeBg = isExam ? "bg-amber-100 text-amber-800 border-amber-300" : "bg-bio-50 text-bio-700 border-bio-200";
+            const btnStyle = isExam
+                ? "bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white shadow-amber-500/20"
+                : "bg-bio-600 hover:bg-bio-700 text-white shadow-bio-600/20";
+
+            return `
+                <div class="rounded-2xl p-5 border ${cardBorder} shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${badgeBg}">
+                                ${set.badge}
+                            </span>
+                            ${prog ? `
+                                <span class="inline-flex items-center gap-1 text-xs font-bold text-bio-700 bg-bio-50 px-2.5 py-1 rounded-lg">
+                                    🏆 ${prog.bestScore.toFixed(1)}đ (${prog.bestCorrect}/${prog.totalCount || set.totalCount})
+                                </span>
+                            ` : `<span class="text-xs text-slate-400">Chưa làm</span>`}
+                        </div>
+
+                        <h4 class="text-base font-bold text-slate-800 mb-1">${set.title}</h4>
+                        <p class="text-xs font-semibold ${isExam ? 'text-amber-700' : 'text-bio-600'} mb-2.5">${set.subtitle}</p>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-5">${set.description}</p>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <div class="text-xs text-slate-400">
+                            ${prog ? `Đã làm ${prog.attempts} lần` : `${set.totalCount} câu hỏi`}
+                        </div>
+                        <button onclick="promptStudentName('${set.id}')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition-all flex items-center gap-1.5 ${btnStyle}">
+                            <span>${isExam ? 'Bắt đầu thi thử' : (prog ? 'Làm lại bộ này' : 'Bắt đầu làm')}</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleDefaultMode(val) {
+            state.defaultInstantFeedback = val;
+            render();
+        }
+
+        function resetAllProgress() {
+            showModal({
+                title: "Xóa lịch sử điểm số?",
+                message: "Toàn bộ điểm cao nhất và tiến độ hoàn thành các bộ đề sẽ được đặt lại về 0.",
+                confirmText: "Xóa dữ liệu",
+                cancelText: "Hủy",
+                type: "warning",
+                onConfirm: () => {
+                    progressData = {};
+                    localStorage.removeItem(STORAGE_KEY);
+                    render();
+                }
+            });
+        }
+
+        // -------------------------------------------------------------------------
+        // MÀN HÌNH 2: LÀM BÀI TRẮC NGHIỆM & THI THỬ 60 CÂU
+        // -------------------------------------------------------------------------
+        function renderQuizView() {
+            const q = state.questions[state.currentIndex];
+            const total = state.questions.length;
+            const answeredCount = Object.keys(state.userAnswers).filter(k => state.userAnswers[k] !== "" && state.userAnswers[k] !== undefined).length;
+            const userAns = state.userAnswers[state.currentIndex];
+            const hasAnsweredCurrent = userAns !== undefined && userAns !== "";
+            const showFeedbackNow = state.instantFeedback && hasAnsweredCurrent;
+            const isCorrectCurrent = showFeedbackNow ? checkQuestionCorrect(q, userAns) : false;
+
+            const displayClock = state.isCountdown ? formatTime(state.remainingSeconds) : formatTime(state.elapsedSeconds);
+            const timerBoxStyle = state.isCountdown
+                ? (state.remainingSeconds <= 300
+                    ? "bg-rose-100 text-rose-700 border border-rose-300 font-bold animate-pulse"
+                    : "bg-amber-50 text-amber-800 border border-amber-200 font-bold")
+                : "bg-slate-100 text-slate-700 font-semibold";
+
+            return `
+                <div class="fade-in">
+                    <!-- Top Quiz Bar -->
+                    <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 shadow-sm mb-5 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="goHome()" class="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors" title="Quay lại">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                            </button>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h2 class="text-sm sm:text-base font-bold text-slate-800 line-clamp-1">
+                                        ${state.isRetryWrongMode ? 'Ôn lại các câu làm sai' : state.currentSet.title}
+                                    </h2>
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-bio-50 text-bio-700 border border-bio-200 text-xs font-bold">
+                                        👤 ${escapeHTML(state.studentName)}
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-500">Đã làm: <strong class="text-bio-600">${answeredCount}/${total}</strong> câu</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 ml-auto">
+                            <!-- Toggle Instant Feedback inside quiz -->
+                            <button onclick="toggleQuizFeedbackMode()" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors ${state.instantFeedback ? 'bg-bio-50 text-bio-700 border-bio-200' : 'bg-slate-50 text-slate-600 border-slate-200'}" title="Bật/Tắt xem đáp án ngay">
+                                <span>${state.instantFeedback ? '⚡ Xem đáp án ngay: BẬT' : '📝 Thi thử: Nộp mới chấm'}</span>
+                            </button>
+
+                            <!-- Timer + Pause + Reset -->
+                            <div class="flex items-center gap-1 bg-slate-50 p-1 rounded-xl border border-slate-200/80">
+                                <div id="quiz-timer-box" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs sm:text-sm font-mono ${timerBoxStyle}">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <span id="quiz-timer">${displayClock}</span>
+                                </div>
+                                <button onclick="togglePauseTimer()" class="p-1.5 rounded-lg text-slate-600 hover:bg-white hover:text-bio-700 transition-colors" title="${state.isPaused ? 'Tiếp tục đồng hồ' : 'Tạm dừng đồng hồ'}">
+                                    ${state.isPaused
+                                        ? `<svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>`
+                                        : `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>`
+                                    }
+                                </button>
+                                <button onclick="confirmResetTimer()" class="p-1.5 rounded-lg text-slate-600 hover:bg-white hover:text-amber-600 transition-colors" title="Đặt lại thời gian">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                                </button>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button onclick="confirmSubmitQuiz()" class="px-4 py-2 rounded-xl bg-bio-600 hover:bg-bio-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+                                Nộp bài
+                            </button>
+                        </div>
+                    </div>
+
+                    ${state.isPaused ? `
+                        <div class="mb-5 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-3 fade-in">
+                            <div class="flex items-center gap-2.5 text-amber-800 text-sm font-medium">
+                                <span>⏸️ Đồng hồ làm bài đang tạm dừng.</span>
+                            </div>
+                            <button onclick="togglePauseTimer()" class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold">
+                                Tiếp tục làm bài
+                            </button>
+                        </div>
+                    ` : ''}
+
+                    <!-- Main Grid: Question Area (Left) + Question Palette (Right) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                        
+                        <!-- Left Column: Question Card -->
+                        <div class="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/80 shadow-sm">
+                            <!-- Question Header -->
+                            <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-3 py-1 rounded-xl bg-bio-600 text-white text-xs sm:text-sm font-bold">
+                                        Câu ${state.currentIndex + 1} / ${total}
+                                    </span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">
+                                        ${q.topic} • Đề gốc: Phần ${q.part} - Câu ${q.num}
+                                    </span>
+                                    <span class="px-2.5 py-1 rounded-lg ${q.type === 'mcq' ? 'bg-sky-50 text-sky-700' : 'bg-purple-50 text-purple-700'} text-xs font-semibold">
+                                        ${q.type === 'mcq' ? 'Chọn 1 đáp án' : 'Trả lời ngắn'}
+                                    </span>
+                                </div>
+
+                                <button onclick="toggleFlag(${state.currentIndex})" class="p-2 rounded-xl border transition-colors flex items-center gap-1 text-xs font-semibold ${state.flagged[state.currentIndex] ? 'bg-amber-50 border-amber-300 text-amber-700' : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'}" title="Đánh dấu xem lại">
+                                    <svg class="w-4 h-4 ${state.flagged[state.currentIndex] ? 'fill-amber-500 text-amber-500' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg>
+                                    <span class="hidden sm:inline">${state.flagged[state.currentIndex] ? 'Đã gắn cờ' : 'Xem lại'}</span>
+                                </button>
+                            </div>
+
+                            <!-- Question Content -->
+                            <div class="mb-6">
+                                <h3 class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed">
+                                    ${q.question}
+                                </h3>
+                                ${q.media ? q.media : ''}
+                            </div>
+
+                            <!-- Answer Input Area -->
+                            ${q.type === 'mcq' ? renderMCQOptions(q, userAns, showFeedbackNow) : renderShortAnswerInput(q, userAns, showFeedbackNow)}
+
+                            <!-- Instant Explanation Box -->
+                            ${showFeedbackNow ? `
+                                <div class="mt-6 p-4 rounded-2xl border ${isCorrectCurrent ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900' : 'bg-rose-50/80 border-rose-200 text-rose-900'} fade-in">
+                                    <div class="flex items-center gap-2 font-bold text-sm mb-1.5">
+                                        ${isCorrectCurrent
+                                            ? `<span class="text-emerald-600 text-base">✓</span> <span>Chính xác!</span>`
+                                            : `<span class="text-rose-600 text-base">✕</span> <span>Chưa chính xác! Đáp án đúng là: <u>${q.type === 'mcq' ? ['A', 'B', 'C', 'D'][q.answer] : q.displayAnswer}</u></span>`
+                                        }
+                                    </div>
+                                    <p class="text-xs sm:text-sm leading-relaxed opacity-90">
+                                        <strong>Giải thích:</strong> ${q.explanation}
+                                    </p>
+                                </div>
+                            ` : ''}
+
+                            <!-- Navigation Footer -->
+                            <div class="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                                <button onclick="prevQuestion()" ${state.currentIndex === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition-colors flex items-center gap-1.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                                    <span>Câu trước</span>
+                                </button>
+
+                                ${state.currentIndex < total - 1 ? `
+                                    <button onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-bio-600 hover:bg-bio-700 text-white shadow-sm transition-colors flex items-center gap-1.5">
+                                        <span>Câu tiếp theo</span>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                    </button>
+                                ` : `
+                                    <button onclick="confirmSubmitQuiz()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors flex items-center gap-1.5">
+                                        <span>Hoàn thành & Nộp bài</span>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Question Palette -->
+                        <div class="lg:col-span-4 bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm lg:sticky lg:top-20">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-sm font-bold text-slate-800">Danh sách câu hỏi</h4>
+                                <span class="text-xs font-semibold text-bio-600">${answeredCount}/${total} đã làm</span>
+                            </div>
+
+                            <!-- Legend -->
+                            <div class="flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-slate-500 mb-4 pb-3 border-b border-slate-100">
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-bio-600 inline-block"></span> Đang chọn</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-100 border border-emerald-400 inline-block"></span> Đã làm</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-100 border border-amber-400 inline-block"></span> Gắn cờ</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-100 border border-slate-200 inline-block"></span> Chưa làm</span>
+                            </div>
+
+                            <!-- Grid Buttons -->
+                            <div class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 gap-2 max-h-[340px] overflow-y-auto pr-1">
+                                ${state.questions.map((item, i) => {
+                                    const isCurrent = i === state.currentIndex;
+                                    const ans = state.userAnswers[i];
+                                    const isDone = ans !== undefined && ans !== "";
+                                    const isFlag = state.flagged[i];
+
+                                    let btnClass = "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+                                    if (state.instantFeedback && isDone) {
+                                        const ok = checkQuestionCorrect(item, ans);
+                                        btnClass = ok
+                                            ? "bg-emerald-100 text-emerald-800 border-emerald-400 font-bold"
+                                            : "bg-rose-100 text-rose-800 border-rose-400 font-bold";
+                                    } else if (isDone) {
+                                        btnClass = "bg-bio-100 text-bio-800 border-bio-300 font-semibold";
+                                    }
+
+                                    if (isCurrent) {
+                                        btnClass += " ring-2 ring-bio-600 ring-offset-1 !border-bio-600";
+                                    }
+
+                                    return `
+                                        <button onclick="jumpToQuestion(${i})" class="relative h-9 rounded-xl border text-xs transition-all flex items-center justify-center ${btnClass}">
+                                            ${i + 1}
+                                            ${isFlag ? `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-500 border border-white"></span>` : ''}
+                                        </button>
+                                    `;
+                                }).join("")}
+                            </div>
+
+                            <!-- Mobile Toggle Instant Feedback -->
+                            <div class="mt-4 pt-3 border-t border-slate-100 md:hidden">
+                                <button onclick="toggleQuizFeedbackMode()" class="w-full py-2 px-3 rounded-xl text-xs font-semibold border ${state.instantFeedback ? 'bg-bio-50 text-bio-700 border-bio-200' : 'bg-slate-50 text-slate-600 border-slate-200'}">
+                                    ${state.instantFeedback ? '⚡ Chế độ xem đáp án ngay: BẬT' : '📝 Chế độ thi thử (Nộp mới chấm)'}
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMCQOptions(q, userAns, showFeedbackNow) {
+            const labels = ["A", "B", "C", "D"];
+            return `
+                <div class="space-y-3">
+                    ${q.options.map((opt, idx) => {
+                        const isSelected = userAns === idx;
+                        const isCorrectOpt = q.answer === idx;
+
+                        let cardStyle = "border-slate-200 bg-white hover:border-bio-400 hover:bg-bio-50/40";
+                        let circleStyle = "bg-slate-100 text-slate-700 border-slate-300";
+
+                        if (showFeedbackNow) {
+                            if (isCorrectOpt) {
+                                cardStyle = "border-emerald-500 bg-emerald-50/90 text-emerald-950 font-medium";
+                                circleStyle = "bg-emerald-600 text-white border-emerald-600";
+                            } else if (isSelected && !isCorrectOpt) {
+                                cardStyle = "border-rose-500 bg-rose-50/90 text-rose-950";
+                                circleStyle = "bg-rose-600 text-white border-rose-600";
+                            } else {
+                                cardStyle = "border-slate-200 bg-slate-50/50 opacity-70";
+                            }
+                        } else if (isSelected) {
+                            cardStyle = "border-bio-600 bg-bio-50/80 text-bio-950 font-medium shadow-sm";
+                            circleStyle = "bg-bio-600 text-white border-bio-600";
+                        }
+
+                        return `
+                            <button onclick="selectMCQOption(${idx})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 group ${cardStyle}">
+                                <span class="w-8 h-8 rounded-xl border flex items-center justify-center text-sm font-bold shrink-0 transition-colors ${circleStyle}">
+                                    ${labels[idx]}
+                                </span>
+                                <span class="text-sm sm:text-base pt-1 leading-snug">${opt}</span>
+                            </button>
+                        `;
+                    }).join("")}
+                </div>
+            `;
+        }
+
+        function renderShortAnswerInput(q, userAns, showFeedbackNow) {
+            const val = userAns !== undefined ? String(userAns) : "";
+            return `
+                <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                        Nhập câu trả lời của bạn (số hoặc kết quả ngắn):
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input 
+                            type="text" 
+                            id="short-answer-input" 
+                            value="${val.replace(/"/g, '&quot;')}" 
+                            onkeydown="if(event.key==='Enter') saveShortAnswer()"
+                            oninput="liveUpdateShortAnswer(this.value)"
+                            placeholder="Ví dụ: 3 hoặc 96..." 
+                            class="flex-1 px-4 py-3 text-base font-semibold bg-white border-2 border-slate-300 rounded-xl focus:outline-none focus:border-bio-600 focus:ring-4 focus:ring-bio-500/15"
+                        >
+                        ${state.instantFeedback ? `
+                            <button onclick="saveShortAnswer()" class="px-5 py-3 rounded-xl bg-bio-600 hover:bg-bio-700 text-white text-sm font-semibold shadow-sm transition-colors shrink-0">
+                                Kiểm tra đáp án
+                            </button>
+                        ` : ''}
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2">
+                        * Gợi ý: Hệ thống tự động chuẩn hóa khoảng trắng và chấp nhận cả dạng số rút gọn (VD: "2" hoặc "2 (1, 2)").
+                    </p>
+                </div>
+            `;
+        }
+
+        function selectMCQOption(optIndex) {
+            state.userAnswers[state.currentIndex] = optIndex;
+            render();
+        }
+
+        function liveUpdateShortAnswer(val) {
+            if (!state.instantFeedback) {
+                state.userAnswers[state.currentIndex] = val;
+            }
+        }
+
+        function saveShortAnswer() {
+            const input = document.getElementById("short-answer-input");
+            if (input) {
+                state.userAnswers[state.currentIndex] = input.value;
+                render();
+            }
+        }
+
+        function toggleQuizFeedbackMode() {
+            state.instantFeedback = !state.instantFeedback;
+            render();
+        }
+
+        function toggleFlag(idx) {
+            state.flagged[idx] = !state.flagged[idx];
+            render();
+        }
+
+        function jumpToQuestion(idx) {
+            const input = document.getElementById("short-answer-input");
+            if (input && !state.instantFeedback) {
+                state.userAnswers[state.currentIndex] = input.value;
+            }
+            state.currentIndex = idx;
+            render();
+        }
+
+        function prevQuestion() {
+            if (state.currentIndex > 0) {
+                jumpToQuestion(state.currentIndex - 1);
+            }
+        }
+
+        function nextQuestion() {
+            if (state.currentIndex < state.questions.length - 1) {
+                jumpToQuestion(state.currentIndex + 1);
+            }
+        }
+
+        function confirmSubmitQuiz() {
+            const input = document.getElementById("short-answer-input");
+            if (input) {
+                state.userAnswers[state.currentIndex] = input.value;
+            }
+
+            const total = state.questions.length;
+            const answered = Object.keys(state.userAnswers).filter(k => state.userAnswers[k] !== "" && state.userAnswers[k] !== undefined).length;
+            const unanswered = total - answered;
+
+            if (unanswered > 0) {
+                showModal({
+                    title: "Xác nhận nộp bài?",
+                    message: `Bạn còn <strong>${unanswered} câu hỏi</strong> chưa trả lời. Bạn vẫn muốn nộp bài và xem kết quả chứ?`,
+                    confirmText: "Nộp bài ngay",
+                    cancelText: "Làm tiếp",
+                    type: "warning",
+                    onConfirm: submitQuiz
+                });
+            } else {
+                submitQuiz();
+            }
+        }
+
+        function submitQuiz() {
+            stopTimer();
+            state.isSubmitted = true;
+            state.resultFilter = "ALL";
+
+            let correctCount = 0;
+            state.questions.forEach((q, idx) => {
+                if (checkQuestionCorrect(q, state.userAnswers[idx])) {
+                    correctCount++;
+                }
+            });
+
+            const total = state.questions.length;
+            const score10 = (correctCount / total) * 10;
+
+            if (!state.isRetryWrongMode && state.currentSet) {
+                saveProgress(state.currentSet.id, score10, correctCount, total);
+                saveCompletionRecord({
+                    studentName: state.studentName,
+                    setId: state.currentSet.id,
+                    setTitle: state.currentSet.title,
+                    isExam60: state.currentSet.isExam60,
+                    score10,
+                    correctCount,
+                    totalCount: total,
+                    durationSeconds: state.elapsedSeconds
+                });
+            }
+
+            state.view = "result";
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // -------------------------------------------------------------------------
+        // MÀN HÌNH 3: KẾT QUẢ & PHÂN TÍCH CHI TIẾT
+        // -------------------------------------------------------------------------
+        function renderResultView() {
+            const total = state.questions.length;
+            let correctCount = 0;
+            const topicStats = {};
+            const wrongQuestions = [];
+
+            state.questions.forEach((q, idx) => {
+                const isOk = checkQuestionCorrect(q, state.userAnswers[idx]);
+                if (isOk) {
+                    correctCount++;
+                } else {
+                    wrongQuestions.push(q);
+                }
+
+                if (!topicStats[q.topic]) {
+                    topicStats[q.topic] = { total: 0, correct: 0 };
+                }
+                topicStats[q.topic].total++;
+                if (isOk) topicStats[q.topic].correct++;
+            });
+
+            const score10 = ((correctCount / total) * 10).toFixed(2);
+            const percentage = Math.round((correctCount / total) * 100);
+
+            let feedbackTitle = "Cần cố gắng thêm!";
+            let feedbackSub = "Hãy xem lại phần giải thích chi tiết các câu sai bên dưới nhé.";
+            let ringColor = "text-rose-600 bg-rose-50 border-rose-200";
+
+            if (percentage >= 85) {
+                feedbackTitle = "Xuất sắc! Nắm vững kiến thức";
+                feedbackSub = "Bạn đã sẵn sàng chinh phục bài kiểm tra Sinh học 10 với điểm số cao!";
+                ringColor = "text-emerald-600 bg-emerald-50 border-emerald-200";
+            } else if (percentage >= 65) {
+                feedbackTitle = "Khá tốt! Tiếp tục phát huy";
+                feedbackSub = "Chỉ cần ôn lại một vài chi tiết nhỏ nữa là bạn sẽ đạt điểm tối đa.";
+                ringColor = "text-bio-600 bg-bio-50 border-bio-200";
+            } else if (percentage >= 50) {
+                feedbackTitle = "Đạt yêu cầu trung bình";
+                feedbackSub = "Bạn nên làm lại các câu sai để củng cố kiến thức trọng tâm.";
+                ringColor = "text-amber-600 bg-amber-50 border-amber-200";
+            }
+
+            const filteredList = state.questions
+                .map((q, idx) => ({ q, idx, userAns: state.userAnswers[idx], isOk: checkQuestionCorrect(q, state.userAnswers[idx]) }))
+                .filter(item => {
+                    if (state.resultFilter === "WRONG") return !item.isOk;
+                    if (state.resultFilter === "CORRECT") return item.isOk;
+                    return true;
+                });
+
+            return `
+                <div class="fade-in space-y-6">
+                    <!-- Score Summary Card -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+                        <div class="flex flex-col md:flex-row items-center gap-6 md:gap-8">
+                            <!-- Score Circle -->
+                            <div class="w-36 h-36 rounded-full border-4 ${ringColor} flex flex-col items-center justify-center shrink-0 shadow-inner">
+                                <span class="text-xs font-bold uppercase tracking-wider opacity-75">Điểm số</span>
+                                <span class="text-4xl font-extrabold tracking-tight my-0.5">${score10}</span>
+                                <span class="text-xs font-semibold">${correctCount}/${total} câu đúng</span>
+                            </div>
+
+                            <!-- Summary Info -->
+                            <div class="flex-1 text-center md:text-left">
+                                <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2">
+                                    <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-bio-50 text-bio-700 border border-bio-200 text-xs font-bold">
+                                        👤 Thí sinh: ${escapeHTML(state.studentName)}
+                                    </span>
+                                    <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">
+                                        ${state.isRetryWrongMode ? 'Chế độ làm lại câu sai' : state.currentSet.title} • Thời gian làm: ${formatTime(state.elapsedSeconds)}
+                                    </span>
+                                </div>
+                                <h2 class="text-2xl font-extrabold text-slate-800 mb-1.5">${feedbackTitle}</h2>
+                                <p class="text-sm text-slate-500 mb-5">${feedbackSub}</p>
+
+                                <div class="flex flex-wrap justify-center md:justify-start gap-3">
+                                    <button onclick="promptStudentName('${state.currentSet.id}')" class="px-4 py-2.5 rounded-xl bg-bio-600 hover:bg-bio-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+                                        🔄 Làm lại đề này
+                                    </button>
+                                    ${wrongQuestions.length > 0 ? `
+                                        <button onclick="retryWrongQuestions()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+                                            🎯 Làm lại ${wrongQuestions.length} câu sai
+                                        </button>
+                                    ` : ''}
+                                    <button onclick="scrollToHistorySection()" class="px-4 py-2.5 rounded-xl bg-bio-50 hover:bg-bio-100 text-bio-700 border border-bio-200 text-xs sm:text-sm font-semibold transition-colors">
+                                        📋 Xem bảng hoàn thành
+                                    </button>
+                                    <button onclick="goHome()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-colors">
+                                        🏠 Chọn bộ đề khác
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thống kê theo từng bài học -->
+                        <div class="mt-7 pt-6 border-t border-slate-100">
+                            <h3 class="text-sm font-bold text-slate-800 mb-3">Thống kê mức độ nắm vững theo từng chuyên đề / bài học:</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                ${Object.entries(topicStats).map(([topic, st]) => {
+                                    const pct = Math.round((st.correct / st.total) * 100);
+                                    const barColor = pct >= 80 ? 'bg-emerald-500' : (pct >= 50 ? 'bg-amber-500' : 'bg-rose-500');
+                                    return `
+                                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+                                            <div class="flex justify-between items-center text-xs font-semibold mb-1.5">
+                                                <span class="text-slate-700">${topic}</span>
+                                                <span class="text-slate-900">${st.correct}/${st.total} (${pct}%)</span>
+                                            </div>
+                                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                                <div class="h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join("")}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review Section -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/80 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+                            <h3 class="text-lg font-bold text-slate-800">Xem lại chi tiết đáp án & Giải thích</h3>
+                            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl self-start">
+                                <button onclick="setResultFilter('ALL')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${state.resultFilter === 'ALL' ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">
+                                    Tất cả (${total})
+                                </button>
+                                <button onclick="setResultFilter('WRONG')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${state.resultFilter === 'WRONG' ? 'bg-white text-rose-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">
+                                    Câu sai (${total - correctCount})
+                                </button>
+                                <button onclick="setResultFilter('CORRECT')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${state.resultFilter === 'CORRECT' ? 'bg-white text-emerald-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">
+                                    Câu đúng (${correctCount})
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-5">
+                            ${filteredList.length === 0 ? `
+                                <div class="text-center py-8 text-sm text-slate-500">Không có câu hỏi nào trong mục lọc này.</div>
+                            ` : filteredList.map(({ q, idx, userAns, isOk }) => renderReviewCard(q, idx, userAns, isOk)).join("")}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderReviewCard(q, idx, userAns, isOk) {
+            const labels = ["A", "B", "C", "D"];
+            return `
+                <div class="p-4 sm:p-5 rounded-2xl border-2 ${isOk ? 'border-emerald-200 bg-emerald-50/20' : 'border-rose-200 bg-rose-50/20'}">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${isOk ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                                Câu ${idx + 1} • ${isOk ? 'Đúng' : 'Sai'}
+                            </span>
+                            <span class="text-xs font-medium text-slate-500">${q.topic} (Phần ${q.part} - Câu ${q.num})</span>
+                        </div>
+                    </div>
+
+                    <p class="text-sm sm:text-base font-semibold text-slate-800 mb-3">${q.question}</p>
+                    ${q.media ? q.media : ''}
+
+                    ${q.type === 'mcq' ? `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+                            ${q.options.map((opt, oIdx) => {
+                                const isUserPick = userAns === oIdx;
+                                const isRight = q.answer === oIdx;
+                                let cls = "bg-white border-slate-200 text-slate-600";
+                                if (isRight) cls = "bg-emerald-100 border-emerald-500 text-emerald-950 font-semibold";
+                                else if (isUserPick && !isRight) cls = "bg-rose-100 border-rose-500 text-rose-950 line-through";
+                                return `
+                                    <div class="p-2.5 rounded-xl border text-xs sm:text-sm flex items-start gap-2 ${cls}">
+                                        <span class="font-bold">${labels[oIdx]}.</span>
+                                        <span>${opt}</span>
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+                    ` : `
+                        <div class="flex flex-wrap gap-3 text-xs sm:text-sm mb-3">
+                            <div class="px-3 py-2 rounded-xl border ${isOk ? 'bg-emerald-100 border-emerald-400 text-emerald-900' : 'bg-rose-100 border-rose-400 text-rose-900'}">
+                                Bạn trả lời: <strong>${userAns ? escapeHTML(userAns) : '(Bỏ trống)'}</strong>
+                            </div>
+                            <div class="px-3 py-2 rounded-xl bg-emerald-100 border border-emerald-400 text-emerald-900">
+                                Đáp án đúng: <strong>${q.displayAnswer}</strong>
+                            </div>
+                        </div>
+                    `}
+
+                    <div class="p-3 rounded-xl bg-white border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong class="text-bio-700">💡 Giải thích:</strong> ${q.explanation}
+                    </div>
+                </div>
+            `;
+        }
+
+        function setResultFilter(filter) {
+            state.resultFilter = filter;
+            render();
+        }
+
+        function retryWrongQuestions() {
+            const wrongQs = state.questions.filter((q, idx) => !checkQuestionCorrect(q, state.userAnswers[idx]));
+            if (wrongQs.length > 0) {
+                startQuiz(state.currentSet.id, wrongQs, true, state.studentName);
+            }
+        }
+
+        // -------------------------------------------------------------------------
+        // MÀN HÌNH PHỤ: KHO TRA CỨU 100 CÂU HỎI
+        // -------------------------------------------------------------------------
+        function openAllQuestionsModal() {
+            const modal = document.getElementById("bank-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            renderBankList();
+        }
+
+        function closeAllQuestionsModal() {
+            const modal = document.getElementById("bank-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function renderBankList() {
+            const keyword = normalizeShortAnswer(document.getElementById("bank-search").value);
+            const topicFilter = document.getElementById("bank-topic").value;
+            const listEl = document.getElementById("bank-list");
+            const labels = ["A", "B", "C", "D"];
+
+            const filtered = QUESTIONS.filter(q => {
+                const matchTopic = topicFilter === "ALL"
+                    || (topicFilter === "SHORT" && q.part === "II")
+                    || q.topic === topicFilter;
+                const matchText = !keyword
+                    || normalizeShortAnswer(q.question).includes(keyword)
+                    || normalizeShortAnswer(q.explanation).includes(keyword)
+                    || (q.options && q.options.some(o => normalizeShortAnswer(o).includes(keyword)));
+                return matchTopic && matchText;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-10 text-sm text-slate-500">Không tìm thấy câu hỏi phù hợp với từ khóa.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(q => `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-bio-600 text-white text-xs font-bold">
+                            Phần ${q.part} - Câu ${q.num}
+                        </span>
+                        <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 text-xs font-medium">
+                            ${q.topic}
+                        </span>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-800 mb-2.5">${q.question}</p>
+                    ${q.media ? q.media : ''}
+                    ${q.type === 'mcq' ? `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-2.5 text-xs">
+                            ${q.options.map((opt, idx) => `
+                                <div class="p-2 rounded-lg border ${idx === q.answer ? 'bg-emerald-100 border-emerald-400 text-emerald-950 font-bold' : 'bg-white border-slate-200 text-slate-600'}">
+                                    ${labels[idx]}. ${opt}
+                                </div>
+                            `).join("")}
+                        </div>
+                    ` : `
+                        <div class="mb-2.5">
+                            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 border border-emerald-400 text-emerald-950 text-xs font-bold">
+                                Đáp án: ${q.displayAnswer}
+                            </span>
+                        </div>
+                    `}
+                    <p class="text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200/70">
+                        <strong class="text-bio-700">Giải thích:</strong> ${q.explanation}
+                    </p>
+                </div>
+            `).join("");
+        }
+
+        // Khởi chạy ứng dụng khi tải trang
+        window.onload = () => {
+            render();
+        };
+    </script>
+</body>
+</html>
